@@ -19,9 +19,11 @@ Example::
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ProcessPoolExecutor, as_completed
 import json
 import os
 import sys
+import time
 from typing import Any
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -56,8 +58,12 @@ JR_COLS = {
 
 
 def _subject_model(namecode: str, variant: str) -> str:
-    sub = ResultPaths(namecode).sub_label
+    rp = ResultPaths(namecode)
+    sub = rp.sub_label
     if variant.upper() == "A":
+        model_osim = os.path.join(rp.model_dir, f"{sub}_ChestFix.osim")
+        if os.path.isfile(model_osim):
+            return model_osim
         return os.path.join(chest_out_dir(namecode, "A"), f"{sub}_ChestFix.osim")
     if variant.upper() == "B":
         return os.path.join(chest_out_dir(namecode, "B"), f"{sub}_ChestVia.osim")
@@ -234,6 +240,33 @@ def decide(namecode: str) -> dict:
     return out
 
 
+def _run_one_trial(task: tuple[dict, str, str, bool, float | None]) -> dict:
+    case, var, model, skip_jr, timeout_s = task
+    dirs = _variant_dirs(case, var)
+    status = _run_so_jr(
+        case, model, dirs, skip_jr=skip_jr, timeout_s=timeout_s,
+    )
+    base_jr = _jr_sto(case, dirs["jr_canon"])
+    var_jr = _jr_sto(case, dirs["jr"])
+    base_summary = _jr_summary(base_jr) if base_jr else {}
+    var_summary = _jr_summary(var_jr) if var_jr else {}
+    return {
+        **case,
+        "status": status,
+        "model": model,
+        "so_out": dirs["so"],
+        "jr_out": dirs["jr"],
+        "baseline_jr_path": base_jr,
+        "jr_path": var_jr,
+        "baseline_jr_summary": base_summary,
+        "jr_summary": var_summary,
+        "jr_vs_baseline": (
+            _relative_diff(var_summary, base_summary)
+            if var_summary and base_summary else {}
+        ),
+    }
+
+
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--namecode", required=True)
@@ -245,6 +278,7 @@ def main() -> int:
     add_case_source_args(p)
     p.add_argument("--skip-jr", action="store_true")
     p.add_argument("--timeout", type=float, default=120.0)
+    p.add_argument("--workers", type=int, default=1, help="Parallel worker processes (default: 1)")
     p.add_argument("--decide-only", action="store_true")
     p.add_argument("--dry-run", action="store_true")
     args = p.parse_args()
@@ -265,7 +299,8 @@ def main() -> int:
         segments=segs,
         apps=apps,
     )
-    cases = spread_cases(cases, max(1, args.limit))
+    if args.limit > 0:
+        cases = spread_cases(cases, args.limit)
     variants = [v.strip().upper() for v in args.variants.split(",") if v.strip()]
 
     sub = ResultPaths(args.namecode).sub_label
@@ -279,38 +314,32 @@ def main() -> int:
             variant_payloads[var] = {"error": f"missing {model}"}
             continue
         trials = []
-        for case in cases:
-            tag = f"{case['condition']}_{case['segment']}_{case['app']}"
-            print(f"[compare] {var} {tag}", flush=True)
-            dirs = _variant_dirs(case, var)
-            if args.dry_run:
+        if args.dry_run:
+            for case in cases:
+                dirs = _variant_dirs(case, var)
                 trials.append({
                     **case, "status": "dry_run", "model": model,
                     "so_out": dirs["so"], "jr_out": dirs["jr"],
                 })
-                continue
-            status = _run_so_jr(
-                case, model, dirs, skip_jr=args.skip_jr, timeout_s=args.timeout,
-            )
-            base_jr = _jr_sto(case, dirs["jr_canon"])
-            var_jr = _jr_sto(case, dirs["jr"])
-            base_summary = _jr_summary(base_jr) if base_jr else {}
-            var_summary = _jr_summary(var_jr) if var_jr else {}
-            trials.append({
-                **case,
-                "status": status,
-                "model": model,
-                "so_out": dirs["so"],
-                "jr_out": dirs["jr"],
-                "baseline_jr_path": base_jr,
-                "jr_path": var_jr,
-                "baseline_jr_summary": base_summary,
-                "jr_summary": var_summary,
-                "jr_vs_baseline": (
-                    _relative_diff(var_summary, base_summary)
-                    if var_summary and base_summary else {}
-                ),
-            })
+        elif args.workers > 1:
+            t0 = time.time()
+            total = len(cases)
+            tasks = [(case, var, model, args.skip_jr, args.timeout) for case in cases]
+            done = 0
+            with ProcessPoolExecutor(max_workers=args.workers) as ex:
+                futs = {ex.submit(_run_one_trial, t): t[0] for t in tasks}
+                for fut in as_completed(futs):
+                    res = fut.result()
+                    trials.append(res)
+                    done += 1
+                    tag = f"{res['condition']}_{res['segment']}_{res['app']}"
+                    elapsed = time.time() - t0
+                    print(f"[compare] [{done}/{total}] {var} {tag} -> {res['status']} ({elapsed:.0f}s)", flush=True)
+        else:
+            for case in cases:
+                tag = f"{case['condition']}_{case['segment']}_{case['app']}"
+                print(f"[compare] {var} {tag}", flush=True)
+                trials.append(_run_one_trial((case, var, model, args.skip_jr, args.timeout)))
         variant_payloads[var] = {"model": model, "trials": trials}
 
     payload = stamped_payload(

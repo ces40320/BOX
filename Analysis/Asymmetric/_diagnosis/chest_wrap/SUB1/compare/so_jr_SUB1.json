@@ -1,0 +1,2469 @@
+{
+  "kind": "chest_wrap_so_jr",
+  "created_utc": "2026-11-28T11:13:09.338819Z",
+  "namecode": "260306_KTY",
+  "sub_label": "SUB1",
+  "variants": {
+    "A": {
+      "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+      "trials": [
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "11AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\JR_MeasuredEHF\\SUB1_15kg_10bpm_11AB_MeasuredEHF_JointReaction_ReactionLoads.sto",
+          "jr_path": "",
+          "baseline_jr_summary": {
+            "fx": {
+              "mean": 758.7328782603333,
+              "mean_hi30_45": 1022.6305929419998,
+              "peak_abs": 1921.07295513
+            },
+            "fy": {
+              "mean": 2493.8067073043335,
+              "mean_hi30_45": 3399.1496916841106,
+              "peak_abs": 6157.31935189
+            },
+            "fz": {
+              "mean": 17.103346777366664,
+              "mean_hi30_45": 0.14131431555555546,
+              "peak_abs": 129.63519918
+            }
+          },
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "4AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "10AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "5AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "6AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "2AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "1AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "8AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "7AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "9AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "10BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "1BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "3BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "5BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "7BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "6BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "8BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "10CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "3AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "fail: AnalyzeTool subprocess killed after 1800s log stall (opensim.log unchanged; tool=so; suspected frozen optimization).\n  freeze_sim_time_s: unknown\n  Manifest preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_zfjl3k1_\\opensim_jobs_g0d5ssyd.json\n  opensim.log preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_zfjl3k1_\\opensim.log",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "3CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "11BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "fail: AnalyzeTool subprocess killed after 1800s log stall (opensim.log unchanged; tool=so; suspected frozen optimization).\n  freeze_sim_time_s: 5.18\n  Manifest preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_8_k4dt42\\opensim_jobs_dk9zvj78.json\n  opensim.log preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_8_k4dt42\\opensim.log",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "2BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "fail: AnalyzeTool subprocess killed after 1800s log stall (opensim.log unchanged; tool=so; suspected frozen optimization).\n  freeze_sim_time_s: 4.97\n  Manifest preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_7uwhr0ym\\opensim_jobs_vkb1ehae.json\n  opensim.log preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_7uwhr0ym\\opensim.log",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\JR_MeasuredEHF\\SUB1_15kg_10bpm_2BC_MeasuredEHF_JointReaction_ReactionLoads.sto",
+          "jr_path": "",
+          "baseline_jr_summary": {
+            "fx": {
+              "mean": 695.69744164595,
+              "mean_hi30_45": 1398.7391295645557,
+              "peak_abs": 1661.94819469
+            },
+            "fy": {
+              "mean": 2317.8860134143,
+              "mean_hi30_45": 4400.654629568667,
+              "peak_abs": 5119.80652657
+            },
+            "fz": {
+              "mean": 10.453153610933333,
+              "mean_hi30_45": 46.797530588,
+              "peak_abs": 82.5606379
+            }
+          },
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "5CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\JR_MeasuredEHF\\SUB1_15kg_10bpm_5CA_MeasuredEHF_JointReaction_ReactionLoads.sto",
+          "jr_path": "",
+          "baseline_jr_summary": {
+            "fx": {
+              "mean": 796.1331585578499,
+              "mean_hi30_45": 1690.0913680074443,
+              "peak_abs": 2049.15177573
+            },
+            "fy": {
+              "mean": 2622.0253740650664,
+              "mean_hi30_45": 5478.159061968667,
+              "peak_abs": 7017.60323531
+            },
+            "fz": {
+              "mean": 27.9647700581,
+              "mean_hi30_45": 48.86800277277778,
+              "peak_abs": 233.14115131
+            }
+          },
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "7CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "6CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "4BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "fail: AnalyzeTool subprocess killed after 1800s log stall (opensim.log unchanged; tool=so; suspected frozen optimization).\n  freeze_sim_time_s: 5.81\n  Manifest preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_fko8p6x3\\opensim_jobs_zo4_ki6o.json\n  opensim.log preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_fko8p6x3\\opensim.log",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\JR_MeasuredEHF\\SUB1_15kg_10bpm_4BC_MeasuredEHF_JointReaction_ReactionLoads.sto",
+          "jr_path": "",
+          "baseline_jr_summary": {
+            "fx": {
+              "mean": 798.3052577902334,
+              "mean_hi30_45": 1360.980366647,
+              "peak_abs": 1622.91356386
+            },
+            "fy": {
+              "mean": 2559.3318608963336,
+              "mean_hi30_45": 4234.471573967,
+              "peak_abs": 5052.36358046
+            },
+            "fz": {
+              "mean": -1.7309379067666668,
+              "mean_hi30_45": -6.232969624333334,
+              "peak_abs": 109.52465872
+            }
+          },
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "10AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "1AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "8CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "9CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\JR_MeasuredEHF\\SUB1_15kg_10bpm_9CA_MeasuredEHF_JointReaction_ReactionLoads.sto",
+          "jr_path": "",
+          "baseline_jr_summary": {
+            "fx": {
+              "mean": 772.9273592313167,
+              "mean_hi30_45": 1569.9307317476664,
+              "peak_abs": 1989.11123709
+            },
+            "fy": {
+              "mean": 2495.321623145133,
+              "mean_hi30_45": 4787.490933785444,
+              "peak_abs": 5882.89688022
+            },
+            "fz": {
+              "mean": 35.03355278141667,
+              "mean_hi30_45": 100.6477742958889,
+              "peak_abs": 250.37050153
+            }
+          },
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "9BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "fail: AnalyzeTool subprocess killed after 1800s log stall (opensim.log unchanged; tool=so; suspected frozen optimization).\n  freeze_sim_time_s: 5.35\n  Manifest preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_mvnu3jzh\\opensim_jobs_myxbztvk.json\n  opensim.log preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_mvnu3jzh\\opensim.log",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "11CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "fail: AnalyzeTool subprocess killed after 1800s log stall (opensim.log unchanged; tool=so; suspected frozen optimization).\n  freeze_sim_time_s: 5.73\n  Manifest preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_4hn2ipax\\opensim_jobs_wvurcm46.json\n  opensim.log preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_4hn2ipax\\opensim.log",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\JR_MeasuredEHF\\SUB1_15kg_10bpm_11CA_MeasuredEHF_JointReaction_ReactionLoads.sto",
+          "jr_path": "",
+          "baseline_jr_summary": {
+            "fx": {
+              "mean": 789.0114682497833,
+              "mean_hi30_45": 1623.2954886435557,
+              "peak_abs": 1948.5973302
+            },
+            "fy": {
+              "mean": 2528.6742547737335,
+              "mean_hi30_45": 4852.739503658333,
+              "peak_abs": 5821.44111705
+            },
+            "fz": {
+              "mean": 41.61241472235,
+              "mean_hi30_45": 172.47171195988886,
+              "peak_abs": 233.47484775
+            }
+          },
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "2AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "3AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "4AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "5AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "6AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "7AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "8AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "9AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "10BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "1CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "fail: AnalyzeTool subprocess killed after 1800s log stall (opensim.log unchanged; tool=so; suspected frozen optimization).\n  freeze_sim_time_s: 4.69\n  Manifest preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_jmjd9z7i\\opensim_jobs_od5xfgiz.json\n  opensim.log preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_jmjd9z7i\\opensim.log",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_10bpm",
+          "segment": "2CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "fail: AnalyzeTool subprocess killed after 1800s log stall (opensim.log unchanged; tool=so; suspected frozen optimization).\n  freeze_sim_time_s: 4.84\n  Manifest preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_y2z66wzo\\opensim_jobs_zbqyd8kq.json\n  opensim.log preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_y2z66wzo\\opensim.log",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "1BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "2BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\JR_MeasuredEHF\\SUB1_15kg_16bpm_2BC_MeasuredEHF_JointReaction_ReactionLoads.sto",
+          "jr_path": "",
+          "baseline_jr_summary": {
+            "fx": {
+              "mean": 908.0829049297326,
+              "mean_hi30_45": 1460.4278528273214,
+              "peak_abs": 1676.78012449
+            },
+            "fy": {
+              "mean": 2807.562281228048,
+              "mean_hi30_45": 4410.0998426014285,
+              "peak_abs": 5072.43294075
+            },
+            "fz": {
+              "mean": -10.400370491684493,
+              "mean_hi30_45": -32.63263013517857,
+              "peak_abs": 97.92457198
+            }
+          },
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "3BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "4BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\JR_MeasuredEHF\\SUB1_15kg_16bpm_4BC_MeasuredEHF_JointReaction_ReactionLoads.sto",
+          "jr_path": "",
+          "baseline_jr_summary": {
+            "fx": {
+              "mean": 946.0556965139999,
+              "mean_hi30_45": 1434.8784857467856,
+              "peak_abs": 1698.219114
+            },
+            "fy": {
+              "mean": 2881.48186826224,
+              "mean_hi30_45": 4342.681971500892,
+              "peak_abs": 5123.04555608
+            },
+            "fz": {
+              "mean": -3.714097600986667,
+              "mean_hi30_45": -35.63921579553571,
+              "peak_abs": 122.78382589
+            }
+          },
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "5BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "6BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "7BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "8BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "9BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "10CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "1CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "2CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "3CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "5CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "4CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "6CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "7CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "8CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "15kg_16bpm",
+          "segment": "9CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\15kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "10AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "11AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "1AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "2AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "3AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "4AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "5AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "6AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "9AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "10BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "11BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "1BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "2BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "3BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "4BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "5BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "6BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "7BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "8BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "9BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "10CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "11CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "1CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "2CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\JR_MeasuredEHF\\SUB1_7kg_10bpm_2CA_MeasuredEHF_JointReaction_ReactionLoads.sto",
+          "jr_path": "",
+          "baseline_jr_summary": {
+            "fx": {
+              "mean": 577.7298811971,
+              "mean_hi30_45": 1177.4235155464444,
+              "peak_abs": 1553.87213487
+            },
+            "fy": {
+              "mean": 1960.3496790094498,
+              "mean_hi30_45": 3636.240349380333,
+              "peak_abs": 4692.5033483
+            },
+            "fz": {
+              "mean": -6.067361987616667,
+              "mean_hi30_45": -19.767701485444444,
+              "peak_abs": 153.13190853
+            }
+          },
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "3CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "4CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "5CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "6CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "7CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "10AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "1AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "2AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "8CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "3AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "4AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "9CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "5AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "6AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "7AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\JR_MeasuredEHF\\SUB1_7kg_16bpm_7AB_MeasuredEHF_JointReaction_ReactionLoads.sto",
+          "jr_path": "",
+          "baseline_jr_summary": {
+            "fx": {
+              "mean": 811.67990722424,
+              "mean_hi30_45": 544.1952366101785,
+              "peak_abs": 1740.11627483
+            },
+            "fy": {
+              "mean": 2471.8087232723733,
+              "mean_hi30_45": 1867.4620526389283,
+              "peak_abs": 4760.4572028
+            },
+            "fz": {
+              "mean": -84.9071637088,
+              "mean_hi30_45": -21.756041536071425,
+              "peak_abs": 307.17269593
+            }
+          },
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "8AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\JR_MeasuredEHF\\SUB1_7kg_16bpm_8AB_MeasuredEHF_JointReaction_ReactionLoads.sto",
+          "jr_path": "",
+          "baseline_jr_summary": {
+            "fx": {
+              "mean": 772.0438485134134,
+              "mean_hi30_45": 558.6295391975001,
+              "peak_abs": 1773.06826932
+            },
+            "fy": {
+              "mean": 2387.0160936930934,
+              "mean_hi30_45": 1888.1801605221428,
+              "peak_abs": 4850.86115512
+            },
+            "fz": {
+              "mean": -72.28517769592,
+              "mean_hi30_45": -43.76203524214286,
+              "peak_abs": 244.52356864
+            }
+          },
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "9AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "10BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "1BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\JR_MeasuredEHF\\SUB1_7kg_16bpm_1BC_MeasuredEHF_JointReaction_ReactionLoads.sto",
+          "jr_path": "",
+          "baseline_jr_summary": {
+            "fx": {
+              "mean": 908.3959367823468,
+              "mean_hi30_45": 1169.7126051901787,
+              "peak_abs": 1360.68608958
+            },
+            "fy": {
+              "mean": 2752.3355676064,
+              "mean_hi30_45": 3557.587826648036,
+              "peak_abs": 4110.00990445
+            },
+            "fz": {
+              "mean": -27.436346431146667,
+              "mean_hi30_45": -10.189419737678572,
+              "peak_abs": 114.68200986
+            }
+          },
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "2BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\JR_MeasuredEHF\\SUB1_7kg_16bpm_2BC_MeasuredEHF_JointReaction_ReactionLoads.sto",
+          "jr_path": "",
+          "baseline_jr_summary": {
+            "fx": {
+              "mean": 872.9410404877334,
+              "mean_hi30_45": 1172.8357924735715,
+              "peak_abs": 1285.87069535
+            },
+            "fy": {
+              "mean": 2660.1678645136535,
+              "mean_hi30_45": 3506.2127923283924,
+              "peak_abs": 3841.46400063
+            },
+            "fz": {
+              "mean": -25.776589579946666,
+              "mean_hi30_45": 4.029023996428572,
+              "peak_abs": 129.52902446
+            }
+          },
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "3BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "4BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "5BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "6BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "7BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "8BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "10CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "9BC",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\BC\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_10bpm",
+          "segment": "8AB",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "fail: AnalyzeTool subprocess killed after 1800s log stall (opensim.log unchanged; tool=so; suspected frozen optimization).\n  freeze_sim_time_s: 2.84\n  Manifest preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_keki2fxt\\opensim_jobs_hh144bri.json\n  opensim.log preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_keki2fxt\\opensim.log",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_10bpm\\AB\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "1CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "2CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "3CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "4CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "5CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "6CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "7CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "8CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "",
+          "jr_path": "",
+          "baseline_jr_summary": {},
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        },
+        {
+          "namecode": "260306_KTY",
+          "condition": "7kg_16bpm",
+          "segment": "9CA",
+          "app": "MeasuredEHF",
+          "status": {
+            "so": "ok",
+            "jr": "skipped"
+          },
+          "model": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\Model_osim\\SUB1_ChestFix.osim",
+          "so_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\SO_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "jr_out": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\JR_MeasuredEHF\\troubleshoot_so\\chest_wrap_geometry_fitting",
+          "baseline_jr_path": "C:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Asymmetric\\SUB1\\7kg_16bpm\\CA\\JR_MeasuredEHF\\SUB1_7kg_16bpm_9CA_MeasuredEHF_JointReaction_ReactionLoads.sto",
+          "jr_path": "",
+          "baseline_jr_summary": {
+            "fx": {
+              "mean": 700.6776282648267,
+              "mean_hi30_45": 1447.5075658232142,
+              "peak_abs": 1647.07728018
+            },
+            "fy": {
+              "mean": 2205.8097456783735,
+              "mean_hi30_45": 4223.754318048214,
+              "peak_abs": 4796.55470884
+            },
+            "fz": {
+              "mean": -3.9271429486666674,
+              "mean_hi30_45": -12.301693340178572,
+              "peak_abs": 149.68054288
+            }
+          },
+          "jr_summary": {},
+          "jr_vs_baseline": {}
+        }
+      ]
+    }
+  }
+}

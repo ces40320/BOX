@@ -1,0 +1,23 @@
+{
+  "kind": "chest_wrap_decision",
+  "created_utc": "2026-11-28T11:13:09.374258Z",
+  "namecode": "260306_KTY",
+  "sub_label": "SUB1",
+  "decision": {
+    "preferred": "A",
+    "reason": [
+      "neither hard-pass; default A, consider A+local B"
+    ],
+    "hard_pass": {
+      "A": false
+    },
+    "hybrid_hint": "A_plus_local_B",
+    "jr_fy_mean_abs_rel_diff_vs_baseline": {
+      "A": null
+    }
+  },
+  "evals_present": [
+    "A"
+  ],
+  "sojr_present": true
+}

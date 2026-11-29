@@ -1,0 +1,19 @@
+{
+  "kind": "chest_wrap_decision",
+  "created_utc": "2026-11-29T07:15:14.407869Z",
+  "namecode": "260526_PJM",
+  "sub_label": "SUB8",
+  "decision": {
+    "preferred": "A",
+    "reason": [
+      "neither hard-pass; default A, consider A+local B"
+    ],
+    "hard_pass": {},
+    "hybrid_hint": "A_plus_local_B",
+    "jr_fy_mean_abs_rel_diff_vs_baseline": {
+      "A": null
+    }
+  },
+  "evals_present": [],
+  "sojr_present": true
+}
