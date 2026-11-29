@@ -39,6 +39,10 @@ ROT_ABS_RAD = 0.30
 ENDPOINT_CLEARANCE_M = 0.005
 
 W_JUMP = 1e3
+OPT_JUMP_DL_M = 0.010  # 10 mm single-step jump threshold (catches wrap on/off)
+PENETRATION_F_MARGIN = 1.02  # require (x/a)^2 + (y/b)^2 + (z/c)^2 >= 1.02 for all path points
+W_PEN_HARD = 1e4  # penalty per path-point frame inside ellipsoid (f < 1.0)
+W_PEN_MARGIN = 5e3  # smooth penalty for margin violation (1.0 <= f < 1.02)
 W_LENGTH = 1e2
 W_MA = 50.0
 W_SMOOTH = 10.0
@@ -311,7 +315,78 @@ def write_candidate_osim(
     }
 
 
-FRAME_STRIDE = 5  # frames used for the length term (jumps use all frames)
+FRAME_STRIDE = 5  # frames used for the length & penetration terms (jumps use all frames)
+
+
+def step_jump_count(lengths: np.ndarray, dl_m: float = OPT_JUMP_DL_M) -> int:
+    """Count all adjacent-frame length discontinuities |dL| >= dl_m (single or paired)."""
+    a = np.asarray(lengths, dtype=float)
+    if len(a) < 2:
+        return 0
+    d = np.diff(a)
+    return int(np.sum(np.isfinite(d) & (np.abs(d) >= dl_m)))
+
+
+def _rot_xyz_body(rot: np.ndarray) -> np.ndarray:
+    rx, ry, rz = float(rot[0]), float(rot[1]), float(rot[2])
+    cx, sx = np.cos(rx), np.sin(rx)
+    cy, sy = np.cos(ry), np.sin(ry)
+    cz, sz = np.cos(rz), np.sin(rz)
+    Rx = np.array([[1.0, 0.0, 0.0], [0.0, cx, -sx], [0.0, sx, cx]], dtype=float)
+    Ry = np.array([[cy, 0.0, sy], [0.0, 1.0, 0.0], [-sy, 0.0, cy]], dtype=float)
+    Rz = np.array([[cz, -sz, 0.0], [sz, cz, 0.0], [0.0, 0.0, 1.0]], dtype=float)
+    return Rx @ Ry @ Rz
+
+
+def _wrap_geom_from_params(
+    baseline: dict[str, dict[str, Any]],
+    params: EllipsoidParamVec,
+    wn: str,
+) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    base = baseline[wn]
+    br = np.asarray(base["dimensions"], dtype=float)
+    bt = np.asarray(base["translation"], dtype=float)
+    brot = np.asarray(base["xyz_body_rotation"], dtype=float)
+    radii = br * params.radii_scale
+    if wn.endswith("_l"):
+        d = params.translation_delta.copy()
+        d[2] = -d[2]
+        trans = bt + d
+        rot = brot + params.rotation_delta * np.array([1.0, -1.0, 1.0])
+    else:
+        trans = bt + params.translation_delta
+        rot = brot + params.rotation_delta
+    return radii, trans, rot
+
+
+def _compute_penetration_penalty(
+    pts_by_wrap: dict[str, np.ndarray],
+    baseline0: dict[str, dict[str, Any]],
+    params: EllipsoidParamVec,
+    f_margin: float = PENETRATION_F_MARGIN,
+) -> tuple[int, float, float]:
+    """Return (n_inside_f_lt_1, sum_margin_violation, min_f) across cached path points."""
+    pen_hard = 0
+    pen_margin = 0.0
+    min_f = float("inf")
+    for wn, pts in pts_by_wrap.items():
+        if wn not in baseline0 or pts.size == 0:
+            continue
+        radii, trans, rot = _wrap_geom_from_params(baseline0, params, wn)
+        R_bw = _rot_xyz_body(rot)
+        # pts shape: (N, 3) in wrap body frame -> transform into ellipsoid local frame
+        local = (pts - trans[None, :]) @ R_bw
+        f_vals = np.sum((local / radii[None, :]) ** 2, axis=1)
+        if f_vals.size > 0:
+            cur_min = float(np.min(f_vals))
+            if cur_min < min_f:
+                min_f = cur_min
+            pen_hard += int(np.sum(f_vals < 1.0))
+            viol = f_margin - f_vals
+            mask = viol > 0.0
+            if np.any(mask):
+                pen_margin += float(np.sum(viol[mask]))
+    return pen_hard, pen_margin, min_f
 
 
 def _preload_chunk(
@@ -320,7 +395,7 @@ def _preload_chunk(
     ik_paths: Sequence[str],
     frame_stride: int,
 ) -> tuple[dict[str, dict[str, Any]], list[str], list[dict[str, Any]]]:
-    """Load baseline model once and cache IK + baseline lengths for a chunk."""
+    """Load baseline model once and cache IK, baseline lengths, and wrap-body path points."""
     from optimization.ricto_io import read_opensim_storage
 
     base_model = osim.Model(baseline_model_path)
@@ -328,6 +403,24 @@ def _preload_chunk(
     baseline0 = get_chest_ellipsoid_params(osim, base_model)
     names = list_chest_path_muscles(base_model)
     base_muscles = [(m, base_model.getMuscles().get(m)) for m in names]
+    ground = base_model.getGround()
+
+    # Map each Chest wrap object to (wrap_body, [(muscle_name, path_point), ...])
+    wrap_bodies: dict[str, Any] = {
+        wn: base_model.getBodySet().get(baseline0[wn]["body"])
+        for wn in CHEST_WRAP_NAMES
+        if wn in baseline0
+    }
+    wrap_path_pts: dict[str, list[Any]] = {wn: [] for wn in wrap_bodies}
+    for m, mus0 in base_muscles:
+        gp = mus0.getGeometryPath()
+        pws = gp.getWrapSet()
+        m_wraps = {pws.get(i).getWrapObjectName() for i in range(pws.getSize())}
+        pps = gp.getPathPointSet()
+        for wn in m_wraps:
+            if wn in wrap_path_pts:
+                for pi in range(pps.getSize()):
+                    wrap_path_pts[wn].append(pps.get(pi))
 
     cached: list[dict[str, Any]] = []
     for ik in ik_paths:
@@ -339,6 +432,7 @@ def _preload_chunk(
         l0_stride: dict[str, np.ndarray] = {
             m: np.full(len(stride_idx), np.nan, dtype=float) for m in names
         }
+        pts_acc: dict[str, list[list[float]]] = {wn: [] for wn in wrap_bodies}
         for si, fi in enumerate(stride_idx):
             _apply_ik_row(osim, base_model, s0, ik_df.iloc[int(fi)], indeg)
             for m, mus0 in base_muscles:
@@ -346,13 +440,26 @@ def _preload_chunk(
                     l0_stride[m][si] = float(mus0.getGeometryPath().getLength(s0))
                 except Exception:  # noqa: BLE001
                     continue
+            for wn, body in wrap_bodies.items():
+                for pp in wrap_path_pts[wn]:
+                    try:
+                        pg = pp.getLocationInGround(s0)
+                        pb = ground.findStationLocationInAnotherFrame(s0, pg, body)
+                        pts_acc[wn].append([float(pb.get(0)), float(pb.get(1)), float(pb.get(2))])
+                    except Exception:  # noqa: BLE001
+                        continue
 
+        pts_by_wrap = {
+            wn: (np.asarray(arr, dtype=np.float32) if arr else np.zeros((0, 3), dtype=np.float32))
+            for wn, arr in pts_acc.items()
+        }
         cached.append({
             "ik_df": ik_df,
             "times": times,
             "indeg": indeg,
             "stride_idx": stride_idx,
             "l0_stride": l0_stride,
+            "pts_by_wrap": pts_by_wrap,
         })
     return baseline0, names, cached
 
@@ -364,7 +471,7 @@ def _eval_chunk(
     names: Sequence[str],
     cached_jobs: Sequence[dict[str, Any]],
     params: EllipsoidParamVec,
-) -> tuple[int, float, int]:
+) -> tuple[int, float, int, int, float, float]:
     """Evaluate one candidate on a cached chunk of IK trials."""
     m1 = osim.Model(baseline_model_path)
     m1.initSystem()
@@ -378,6 +485,9 @@ def _eval_chunk(
     jump_sum = 0
     length_sum = 0.0
     n_len = 0
+    pen_hard_sum = 0
+    pen_margin_sum = 0.0
+    min_f = float("inf")
     for cj in cached_jobs:
         ik_df = cj["ik_df"]
         times = cj["times"]
@@ -386,6 +496,14 @@ def _eval_chunk(
         l0_stride = cj["l0_stride"]
         n_frames = len(times)
         len1_all = {m: np.full(n_frames, np.nan, dtype=float) for m, _ in cand_muscles}
+
+        ph, pm, mf = _compute_penetration_penalty(
+            cj["pts_by_wrap"], baseline0, params,
+        )
+        pen_hard_sum += ph
+        pen_margin_sum += pm
+        if mf < min_f:
+            min_f = mf
 
         for fi in range(n_frames):
             _apply_ik_row(osim, m1, s1, ik_df.iloc[fi], indeg)
@@ -397,7 +515,7 @@ def _eval_chunk(
 
         for m, _ in cand_muscles:
             series = len1_all[m]
-            jump_sum += length_jump_count(series, times, dl_m=JUMP_DL_M)
+            jump_sum += step_jump_count(series, dl_m=OPT_JUMP_DL_M)
             l0_vals = l0_stride[m]
             l1_vals = series[stride_idx]
             valid = np.isfinite(l0_vals) & np.isfinite(l1_vals)
@@ -406,7 +524,7 @@ def _eval_chunk(
                 length_sum += float(np.sum(diff * diff))
                 n_len += int(np.sum(valid))
 
-    return jump_sum, length_sum, n_len
+    return jump_sum, length_sum, n_len, pen_hard_sum, pen_margin_sum, min_f
 
 
 def _chunk_worker_loop(
@@ -515,13 +633,20 @@ def optimize_ellipsoid(
             jump_sum = 0
             length_sum = 0.0
             n_len = 0
+            pen_hard_sum = 0
+            pen_margin_sum = 0.0
+            min_f = float("inf")
             for _ in procs:
-                _, (js, ls, nl) = out_q.get()
+                _, (js, ls, nl, ph, pm, mf) = out_q.get()
                 jump_sum += js
                 length_sum += ls
                 n_len += nl
+                pen_hard_sum += ph
+                pen_margin_sum += pm
+                if mf < min_f:
+                    min_f = mf
         else:
-            jump_sum, length_sum, n_len = _eval_chunk(
+            jump_sum, length_sum, n_len, pen_hard_sum, pen_margin_sum, min_f = _eval_chunk(
                 osim, baseline_model_path, _baseline0, names, cached_jobs, params,
             )
 
@@ -531,10 +656,19 @@ def optimize_ellipsoid(
             + np.sum(params.translation_delta ** 2) / 0.01 ** 2
             + np.sum(params.rotation_delta ** 2) / ROT_ABS_RAD ** 2
         )
-        cost = W_JUMP * jump_sum + W_LENGTH * length_mse + W_PARAM * param_pen
+        cost = (
+            W_JUMP * jump_sum
+            + W_PEN_HARD * pen_hard_sum
+            + W_PEN_MARGIN * pen_margin_sum
+            + W_LENGTH * length_mse
+            + W_PARAM * param_pen
+        )
         history.append({
             "params": params.to_list(),
             "n_jumps": jump_sum,
+            "pen_hard": pen_hard_sum,
+            "pen_margin": pen_margin_sum,
+            "min_f": min_f if np.isfinite(min_f) else None,
             "length_mse": length_mse,
             "cost": cost,
         })
@@ -575,7 +709,8 @@ def optimize_ellipsoid(
                 h = history[-1] if history else {}
                 print(
                     f"[A-NM] eval {n_eval[0]}/{maxfev} cost={c:.4g} "
-                    f"jumps={h.get('n_jumps', '?')} x={np.round(x, 4).tolist()}",
+                    f"jumps={h.get('n_jumps', '?')} pen={h.get('pen_hard', '?')} "
+                    f"min_f={h.get('min_f', '?')} x={np.round(x, 4).tolist()}",
                     flush=True,
                 )
                 return c
@@ -610,10 +745,14 @@ def optimize_ellipsoid(
             if proc.is_alive():
                 proc.terminate()
 
-    from PATH_RULE import ResultPaths
+    from PATH_RULE import ResultPaths, TROUBLESHOOT_SO_DIRNAME
     rp = ResultPaths(namecode)
     sub = rp.sub_label
-    out_osim = os.path.join(rp.model_dir, f"{sub}_ChestFix{tag}.osim")
+    out_osim_dir = os.path.join(
+        rp.model_dir, TROUBLESHOOT_SO_DIRNAME, "chest_wrap_geometry_fitting",
+    )
+    os.makedirs(out_osim_dir, exist_ok=True)
+    out_osim = os.path.join(out_osim_dir, f"{sub}_ChestFix{tag}.osim")
     info = write_candidate_osim(osim, baseline_model_path, out_osim, best)
     payload = {
         "namecode": namecode,
@@ -626,7 +765,13 @@ def optimize_ellipsoid(
         "history": history[-50:],
         "n_ik_jobs": len(ik_jobs),
         "objective_weights": {
-            "W_JUMP": W_JUMP, "W_LENGTH": W_LENGTH, "W_PARAM": W_PARAM,
+            "W_JUMP": W_JUMP,
+            "OPT_JUMP_DL_M": OPT_JUMP_DL_M,
+            "PENETRATION_F_MARGIN": PENETRATION_F_MARGIN,
+            "W_PEN_HARD": W_PEN_HARD,
+            "W_PEN_MARGIN": W_PEN_MARGIN,
+            "W_LENGTH": W_LENGTH,
+            "W_PARAM": W_PARAM,
             "frame_stride": FRAME_STRIDE,
             "workers": n_workers,
         },

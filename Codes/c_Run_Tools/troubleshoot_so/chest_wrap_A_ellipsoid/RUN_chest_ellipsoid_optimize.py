@@ -55,7 +55,8 @@ def main() -> int:
         segments=segs,
         apps=apps,
     )
-    cases = spread_cases(cases, max(1, args.limit))
+    if args.limit > 0:
+        cases = spread_cases(cases, args.limit)
     if not cases:
         print("[A] no IK cases")
         return 1
