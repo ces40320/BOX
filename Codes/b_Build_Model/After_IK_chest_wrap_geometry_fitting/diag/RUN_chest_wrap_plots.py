@@ -16,7 +16,7 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import _ts_paths  # noqa: E402,F401
+import _fitting_paths  # noqa: E402,F401
 
 from PATH_RULE import ResultPaths  # noqa: E402
 from chest_diag_lib import chest_out_dir, cycle_percent  # noqa: E402

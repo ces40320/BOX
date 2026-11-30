@@ -20,10 +20,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import _ts_paths  # noqa: E402,F401
+import _fitting_paths  # noqa: E402,F401
 
 from PATH_RULE import ResultPaths  # noqa: E402
-from DETECT_muscle_path_wrap_jump import resolve_paths  # noqa: E402
 from wrap_detect_lib import (  # noqa: E402
     JUMP_DL_M,
     _apply_ik_row,
@@ -38,6 +37,7 @@ from chest_diag_lib import (  # noqa: E402
     collect_cases,
     good_frame_mask,
     length_jump_count,
+    resolve_baseline_paths as resolve_paths,
     rmse,
     stamped_payload,
     write_json,

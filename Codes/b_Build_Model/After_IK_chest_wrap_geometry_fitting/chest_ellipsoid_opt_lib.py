@@ -535,11 +535,7 @@ def _chunk_worker_loop(
     out_q,
 ) -> None:
     """Persistent worker owning one fixed IK chunk (100% cache hit rate)."""
-    import sys
-    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    if root not in sys.path:
-        sys.path.insert(0, root)
-    import _ts_paths  # noqa: F401
+    import _fitting_paths  # noqa: F401  (spawn worker: sets sys.path)
 
     osim = import_opensim()
     baseline0, names, cached = _preload_chunk(
@@ -745,14 +741,11 @@ def optimize_ellipsoid(
             if proc.is_alive():
                 proc.terminate()
 
-    from PATH_RULE import ResultPaths, TROUBLESHOOT_SO_DIRNAME
+    from PATH_RULE import ResultPaths
     rp = ResultPaths(namecode)
     sub = rp.sub_label
-    out_osim_dir = os.path.join(
-        rp.model_dir, TROUBLESHOOT_SO_DIRNAME, "chest_wrap_geometry_fitting",
-    )
-    os.makedirs(out_osim_dir, exist_ok=True)
-    out_osim = os.path.join(out_osim_dir, f"{sub}_ChestFix{tag}.osim")
+    out_osim = rp.chestfix_model_path(tag)
+    os.makedirs(os.path.dirname(out_osim), exist_ok=True)
     info = write_candidate_osim(osim, baseline_model_path, out_osim, best)
     payload = {
         "namecode": namecode,
@@ -779,3 +772,80 @@ def optimize_ellipsoid(
     json_path = os.path.join(out_dir, f"chest_params_{sub}{tag}.json")
     write_json(json_path, payload)
     return payload
+
+
+def fit_chest_wrap_for_subject(
+    namecode: str,
+    *,
+    workers: int = 16,
+    maxiter: int = 40,
+    maxfev: int = 30,
+    refine: bool = True,
+    tag: str = "",
+) -> dict[str, Any]:
+    """Run ``chest_wrap_geometry_fitting`` on ALL valid IK trials of one subject.
+
+    Collects every IK ``.mot`` across all conditions of ``namecode`` (excluding
+    ``error_log`` segments), fits the Chest_l/Chest_r ellipsoid against
+    ``SUB{n}_Scaled.osim``, and writes ``Model_osim/SUB{n}_ChestFix{tag}.osim``.
+    """
+    from PATH_RULE import ConditionPaths, ResultPaths
+
+    rp = ResultPaths(namecode)
+    baseline = rp.model_path("")
+    if not os.path.isfile(baseline):
+        raise FileNotFoundError(
+            f"Baseline scaled osim missing for {namecode}: {baseline}"
+        )
+
+    ik_jobs: list[dict[str, Any]] = []
+    missing_ik: list[tuple[str, str]] = []
+    for cond in rp.conditions:
+        cp = ConditionPaths(rp, cond)
+        err_set = set(cp.error_log or [])
+        for seg in cp.all_sections():
+            if seg in err_set:
+                continue
+            ik_path = cp.ik_path(seg)
+            if os.path.isfile(ik_path):
+                ik_jobs.append({
+                    "namecode": namecode,
+                    "condition": cond,
+                    "segment": seg,
+                    "app": "MeasuredEHF",
+                    "model_path": baseline,
+                    "ik_path": ik_path,
+                })
+            else:
+                missing_ik.append((cond, seg))
+
+    if not ik_jobs:
+        raise RuntimeError(
+            f"No IK .mot files found for {namecode}; run IK before "
+            f"chest_wrap_geometry_fitting."
+        )
+    if missing_ik:
+        print(
+            f"[chest_wrap_geometry_fitting] WARNING {namecode}: "
+            f"{len(missing_ik)} non-error_log IK file(s) missing "
+            f"(using {len(ik_jobs)} available trials; sample missing: "
+            f"{missing_ik[:5]})",
+            flush=True,
+        )
+
+    print(
+        f"[chest_wrap_geometry_fitting] {namecode} ({rp.sub_label}): "
+        f"baseline={os.path.basename(baseline)}  n_ik_jobs={len(ik_jobs)}  "
+        f"workers={workers}",
+        flush=True,
+    )
+    return optimize_ellipsoid(
+        namecode=namecode,
+        baseline_model_path=baseline,
+        ik_jobs=ik_jobs,
+        maxiter=maxiter,
+        maxfev=maxfev,
+        refine=refine,
+        tag=tag,
+        workers=workers,
+    )

@@ -1,8 +1,8 @@
-"""Apply saved Chest ellipsoid params to a subject model (or re-emit ChestFix).
+"""Apply saved ``chest_wrap_geometry_fitting`` params to a subject model.
 
 Example::
 
-    python RUN_chest_ellipsoid_apply.py --namecode 260526_PJM \\
+    python RUN_chest_wrap_apply.py --namecode 260526_PJM \\
         --params-json path/to/chest_params_SUB8.json \\
         --baseline-osim path/to/SUB8_Scaled.osim
 """
@@ -14,13 +14,12 @@ import json
 import os
 import sys
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import _ts_paths  # noqa: E402,F401
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import _fitting_paths  # noqa: E402,F401
 
 import numpy as np  # noqa: E402
 
 from PATH_RULE import ResultPaths  # noqa: E402
-from pipeline_rules import resolve_model_path  # noqa: E402
 from wrap_detect_lib import import_opensim  # noqa: E402
 from chest_diag_lib import chest_out_dir  # noqa: E402
 from chest_ellipsoid_opt_lib import (  # noqa: E402
@@ -35,10 +34,10 @@ def main() -> int:
     p.add_argument("--params-json", default=None)
     p.add_argument("--baseline-osim", default=None)
     p.add_argument("--out-osim", default=None)
-    p.add_argument("--apps", default="MeasuredEHF")
     args = p.parse_args()
 
-    sub = ResultPaths(args.namecode).sub_label
+    rp = ResultPaths(args.namecode)
+    sub = rp.sub_label
     params_path = args.params_json or os.path.join(
         chest_out_dir(args.namecode, "A"), f"chest_params_{sub}.json",
     )
@@ -57,30 +56,15 @@ def main() -> int:
         quadrant_mode=str(bp.get("quadrant_mode", "keep")),
     )
 
-    baseline = args.baseline_osim
-    if not baseline:
-        rp = ResultPaths(args.namecode)
-        # pick first condition folder for resolve; model is shared scaled
-        app = args.apps.split(",")[0].strip() or "MeasuredEHF"
-        cond = None
-        root = rp.sub_dir
-        if os.path.isdir(root):
-            for name in sorted(os.listdir(root)):
-                if os.path.isdir(os.path.join(root, name)) and not name.startswith("_"):
-                    cond = name
-                    break
-        if cond:
-            baseline = resolve_model_path(rp, cond, app, "so", must_exist=False)
-    if not baseline or not os.path.isfile(baseline):
+    baseline = args.baseline_osim or rp.model_path("")
+    if not os.path.isfile(baseline):
         print(f"missing baseline osim: {baseline}")
         return 1
 
-    out = args.out_osim or os.path.join(
-        ResultPaths(args.namecode).model_dir, f"{sub}_ChestFix.osim",
-    )
+    out = args.out_osim or rp.chestfix_model_path()
     osim = import_opensim()
     info = write_candidate_osim(osim, baseline, out, params)
-    print(f"[A-apply] → {out}")
+    print(f"[chest_wrap_apply] -> {out}")
     print(json.dumps(info["params"], indent=2))
     return 0
 

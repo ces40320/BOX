@@ -735,6 +735,55 @@ def wrap_fbp_cases(
     return out
 
 
+def resolve_baseline_paths(case: dict) -> tuple[str, str]:
+    """Return ``(SUB{n}_Scaled.osim, IK.mot)`` for chest wrap fitting/diagnosis."""
+    from PATH_RULE import ConditionPaths, ResultPaths
+
+    rp = ResultPaths(case["namecode"])
+    cp = ConditionPaths(rp, case["condition"])
+    return rp.model_path(""), cp.ik_path(case["segment"])
+
+
+def _trouble_so_cases(
+    *,
+    namecode: str | None,
+    condition: str | None,
+    segments: set[str] | None,
+    apps: set[str] | None,
+) -> list[dict]:
+    from UPDATE_pipeline_progress import extract_freeze_sim_time, load_troubles
+
+    seen: set[tuple] = set()
+    out: list[dict] = []
+    for e in load_troubles():
+        if str(e.get("tool") or "").lower() != "so":
+            continue
+        nc = str(e.get("namecode") or "")
+        cond = str(e.get("condition") or "")
+        seg = str(e.get("segment") or "")
+        app = str(e.get("app") or "MeasuredEHF")
+        if namecode and nc != namecode:
+            continue
+        if condition and cond != condition:
+            continue
+        if segments and seg not in segments:
+            continue
+        if apps and app not in apps:
+            continue
+        key = (nc, cond, seg, app)
+        if key in seen:
+            continue
+        seen.add(key)
+        out.append({
+            "namecode": nc,
+            "condition": cond,
+            "segment": seg,
+            "app": app,
+            "freeze_sim_time": extract_freeze_sim_time(e),
+        })
+    return out
+
+
 def collect_cases(
     namecode: str | None,
     *,
@@ -747,19 +796,17 @@ def collect_cases(
 ) -> list[dict[str, str]]:
     """Union of the requested case sources, de-duplicated in order.
 
-    With no source flag, the wrap_fbp-repaired trials are used.
+    With no source flag, all subject IK trials (excluding ``error_log``) are used.
     """
-    from DETECT_muscle_path_wrap_jump import trouble_cases
-
     if not (from_wrap_fbp or from_trouble or all_ik):
-        from_wrap_fbp = True
+        all_ik = True
     conds = [condition] if condition else None
     cases: list[dict] = []
     if from_wrap_fbp and namecode:
         cases.extend(wrap_fbp_cases(namecode, apps=apps, conditions=conds,
                                     segments=segments))
     if from_trouble:
-        cases.extend(trouble_cases(
+        cases.extend(_trouble_so_cases(
             namecode=namecode, condition=condition,
             segments=set(segments) if segments else None,
             apps=set(apps) if apps else None,
@@ -841,6 +888,7 @@ def iter_subject_ik_cases(
             continue
         if cond_set and cond not in cond_set:
             continue
+        err_set = set(rp.conditions.get(cond, {}).get("error_log", []) or [])
         for section in ("AB", "BC", "CA"):
             ik_dir = os.path.join(cdir, section, "IK")
             if not os.path.isdir(ik_dir):
@@ -857,7 +905,7 @@ def iter_subject_ik_cases(
                     if re.fullmatch(r"\d+[ABC]{2}", p):
                         seg = p
                         break
-                if not seg:
+                if not seg or seg in err_set:
                     continue
                 if seg_set and seg not in seg_set:
                     continue

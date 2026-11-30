@@ -39,8 +39,12 @@ from concurrent.futures import ProcessPoolExecutor, as_completed
 from multiprocessing import get_context
 
 
-sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import _ts_paths  # noqa: E402,F401
+_THIS_DIR = os.path.dirname(os.path.abspath(__file__))
+_RUN_TOOLS_DIR = os.path.dirname(os.path.dirname(_THIS_DIR))
+_CODES_DIR = os.path.dirname(_RUN_TOOLS_DIR)
+for _p in (_CODES_DIR, _RUN_TOOLS_DIR):
+    if _p not in sys.path:
+        sys.path.insert(0, _p)
 
 from PATH_RULE import ResultPaths
 from SUB_Info import subjects

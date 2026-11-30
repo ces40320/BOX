@@ -20,18 +20,17 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-import _ts_paths  # noqa: E402,F401
+import _fitting_paths  # noqa: E402,F401
 
 from PATH_RULE import ConditionPaths, ResultPaths  # noqa: E402
-from pipeline_rules import resolve_model_path  # noqa: E402
 from wrap_detect_lib import import_opensim  # noqa: E402
-from DETECT_muscle_path_wrap_jump import resolve_paths  # noqa: E402
 from chest_diag_lib import (  # noqa: E402
     add_case_source_args,
     chest_out_dir,
     collect_cases,
     diagnose_trial,
     get_chest_ellipsoid_params,
+    resolve_baseline_paths as resolve_paths,
     stamped_payload,
     summarize_diag_frames,
     write_json,
