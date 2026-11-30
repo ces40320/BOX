@@ -191,6 +191,14 @@ class ResultPaths:
         """e.g. ``…/Model_osim/SUB2_Scaled_HeavyHand.osim``"""
         return os.path.join(self.model_dir, self.model_name(model_type))
 
+    def chestfix_model_name(self, tag: str = "") -> str:
+        """Chest-wrap geometry-fitted model name (e.g. ``'SUB2_ChestFix.osim'``)."""
+        return f"{self.sub_label}_ChestFix{tag}.osim"
+
+    def chestfix_model_path(self, tag: str = "") -> str:
+        """e.g. ``…/Model_osim/SUB2_ChestFix.osim``"""
+        return os.path.join(self.model_dir, self.chestfix_model_name(tag))
+
     def static_trc_path(self) -> str:
         """Scale용 정적 트라이얼 마커 TRC (예: ``…/Model_osim/static.trc``).
 

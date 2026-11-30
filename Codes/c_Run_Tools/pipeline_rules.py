@@ -39,22 +39,27 @@ DEFAULT_ANALYZE_TIMEOUT_S: float = 300.0  # 5 min log-stall check
 # ──────────────────────────────────────────────────────────────────
 # (app, stage) → model variant suffix template
 #
-# Empty string means base model (``SUB{n}_Scaled.osim``).
+# Empty string means base model (``SUB{n}_Scaled.osim``) for IK,
+# and Chest-wrap fitted model (``SUB{n}_ChestFix.osim``) for SO/JR
+# (via ``_CHESTFIX_BASE_APPS``).
 # ``{w}`` is substituted with the integer kg parsed from the condition key.
 #
 # Rationale:
-#   - IK is mass-independent kinematics: only ``AddBox`` (which adds box
-#     geometry) needs a different model. ``HeavyHand`` only changes mass,
-#     so IK uses the base model — matches ``STRUCTURE_PLAN.md`` which
-#     only defines ``IK/`` and ``IK_AddBox/`` folders.
-#   - SO/JR/ID depend on inertial properties:
-#       HeavyHand → HeavyHand_{w}kg
-#       AddBox    → SplitBox_{w}kg  (per user policy)
-#   - ID uses the same variant as SO/JR (dynamics, not IK kinematics).
-#   - preRiCTO / postRiCTO use the base model; their differentiation is
-#     handled at the ExtLoad / setup level, not the model level
-#     (see STRUCTURE_PLAN.md Notes table).
+#   - IK is mass-independent kinematics and precedes chest_wrap_geometry_fitting:
+#     only ``AddBox`` (which adds box geometry) needs a different model.
+#     ``HeavyHand`` only changes mass, so IK uses ``SUB{n}_Scaled.osim``.
+#   - SO/JR use the Chest-wrap geometry-fitted models:
+#       MeasuredEHF / preRiCTO / postRiCTO → ``SUB{n}_ChestFix.osim``
+#       HeavyHand → ``SUB{n}_Scaled_HeavyHand_{w}kg.osim`` (built from ``SUB{n}_ChestFix.osim``)
+#       AddBox    → ``SUB{n}_Scaled_SplitBox_{w}kg.osim``
+#   - ID uses the same HeavyHand variant as SO/JR (dynamics, not IK kinematics).
 # ──────────────────────────────────────────────────────────────────
+_CHESTFIX_BASE_APPS: frozenset[str] = frozenset({
+    "MeasuredEHF",
+    "preRiCTO",
+    "postRiCTO",
+})
+
 MODEL_VARIANT_BY_APP_STAGE: dict[str, dict[str, str]] = {
     "MeasuredEHF": {"ik": "", "so": "", "jr": "", "id": ""},
     "HeavyHand":   {"ik": "", "so": "HeavyHand_{w}kg", "jr": "HeavyHand_{w}kg", "id": "HeavyHand_{w}kg"},
@@ -110,10 +115,11 @@ def resolve_model_path(rp, cond: str, app: str, stage: str,
                        seg: str | None = None) -> str:
     """Return the absolute ``.osim`` path for ``(cond, app, stage)``.
 
-    If ``seg`` is given and ``stage`` is ``so`` / ``jr``, a trial-only repaired
-    model (``SO_<app>/troubleshoot_so/wrap_fbp/*_WrapFBP.osim`` or
-    ``*_ChestPatch.osim``) takes precedence over the shared scaled model
-    when it exists.
+    For ``stage`` in ``('so', 'jr')``:
+    - ``MeasuredEHF`` / ``preRiCTO`` / ``postRiCTO`` use the official
+      Chest-wrap fitted model ``SUB{n}_ChestFix.osim``.
+    - ``HeavyHand`` uses ``SUB{n}_Scaled_HeavyHand_{w}kg.osim`` (generated
+      from ``SUB{n}_ChestFix.osim`` by ``b_Build_Model/add_hand_mass_model.py``).
 
     Parameters
     ----------
@@ -128,34 +134,23 @@ def resolve_model_path(rp, cond: str, app: str, stage: str,
         If True, raise ``FileNotFoundError`` when the resolved file is absent.
         Use ``False`` for dry-run / preview logging.
     seg : str, optional
-        Segment label (e.g. ``'4CA'``) enabling the trial-model lookup.
+        Reserved for backward compatibility (unused).
     """
-    if seg is not None and stage in ("so", "jr"):
-        trial = trial_model_path(rp, cond, app, seg)
-        if trial is not None:
-            return trial
+    _ = seg
     w_kg = box_kg_from_cond(cond)
     model_type = resolve_model_type(app, w_kg, stage)
-    path = rp.model_path(model_type)
+    if stage in ("so", "jr") and not model_type and app in _CHESTFIX_BASE_APPS:
+        path = rp.chestfix_model_path()
+    else:
+        path = rp.model_path(model_type)
     if must_exist and not os.path.isfile(path):
         raise FileNotFoundError(
             f"Required osim missing: {path}\n"
             f"  app={app}, stage={stage}, cond={cond} (w_kg={w_kg}).\n"
-            f"  Run Codes/b_Build_Model/b_Main.ipynb first to generate "
-            f"model variants (rename → HeavyHand → WeldBox/SplitBox)."
+            f"  Run IK for all conditions, then chest_wrap_geometry_fitting "
+            f"(→ SUB{{n}}_ChestFix.osim) and add_hand_mass_model.py."
         )
     return path
-
-
-def trial_model_path(rp, cond: str, app: str, seg: str) -> str | None:
-    """Existing trial-only repaired SO/JR model for one segment, else ``None``."""
-    from PATH_RULE import ConditionPaths
-
-    fbp = ConditionPaths(rp, cond).wrap_fbp_model_path(seg, app, create=False)
-    for path in (fbp, fbp.replace("_WrapFBP.osim", "_ChestPatch.osim")):
-        if os.path.isfile(path):
-            return path
-    return None
 
 
 # ──────────────────────────────────────────────────────────────────

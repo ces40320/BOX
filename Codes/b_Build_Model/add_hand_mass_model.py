@@ -1,7 +1,8 @@
-"""``SUB{num}_Scaled.osim`` → ``SUB{num}_Scaled_HeavyHand_{w}kg.osim`` 생성.
+"""``SUB{num}_ChestFix.osim`` → ``SUB{num}_Scaled_HeavyHand_{w}kg.osim`` 생성.
 
 각 피험자의 conditions (``7kg_*``, ``10kg_*``, ``15kg_*``) 로부터 박스 총 무게
-후보(w_kg ∈ {7, 10, 15}) 를 수집하고, 각 무게의 절반(w/2)을
+후보(w_kg ∈ {7, 10, 15}) 를 수집하고, Chest wrap 기하 보정이 반영된
+``SUB{num}_ChestFix.osim`` 을 기준으로 각 무게의 절반(w/2)을
 ``hand_l`` / ``hand_r`` 바디의 질량(mass)에 더해 새 모델 파일로 저장한다.
 
 Note
@@ -75,12 +76,12 @@ def build_heavyhand_models(namecode: str,
     """
     info = _sub_info.subjects[namecode]
     rp = ResultPaths(namecode)
-    src = rp.model_path()
+    src = rp.chestfix_model_path()
     if not os.path.exists(src):
         # rename_AddBiomech_model 과 동일: 일괄 실행에서 없는 피험자는
-        # 중단하지 않고 스킵 (예: Symmetric SUB1 raw/scaled 미준비).
-        print(f"[MISSING] {namecode}: base model not found -> {src} "
-              f"(rename_AddBiomech_model.py 선행 필요)")
+        # 중단하지 않고 스킵 (IK → chest_wrap_geometry_fitting 선행 필요).
+        print(f"[MISSING] {namecode}: ChestFix model not found -> {src} "
+              f"(After_IK_chest_wrap_geometry_fitting 선행 필요)")
         return []
 
     outputs: list[str] = []
