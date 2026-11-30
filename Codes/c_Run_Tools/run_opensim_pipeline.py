@@ -1,11 +1,17 @@
-"""OpenSim pipeline runner (ExtLoad / IK / ID / SO / BK / JR).
+"""OpenSim pipeline runner (ExtLoad / IK / BK / ID / SO / JR).
 
-Run from ``Codes/c_Run_Tools``. Tool order is always
-``extload -> ik -> id -> so -> bk -> jr`` regardless of ``--tools`` order.
-ID runs only for HeavyHand, once per segment. App-loop tools
-(``extload``, ``ik``, ``so``, ``jr``) iterate ``--apps`` (default: all
-protocol apps for that condition). Early-window SO retries are separate:
-``RETRY_so_early_window.py``.
+Run from ``Codes/c_Run_Tools``. Per subject, execution is phased so
+kinematics, ``chest_wrap_geometry_fitting``, HeavyHand model build,
+and ID finish before SO/JR:
+
+  Phase 1: ExtLoad + IK + BK (``SUB{n}_Scaled.osim``)
+  Phase 2: ``chest_wrap_geometry_fitting`` (all valid subject IK trials →
+           ``SUB{n}_ChestFix.osim``) + ``HeavyHand`` osim build from ChestFix
+  Phase 3: ID (HeavyHand only; with Phase 1 BK ready, RiCTO can run immediately)
+  Phase 4: SO + JR (using ``SUB{n}_ChestFix.osim`` / HeavyHand osim)
+  Phase 5: Automatic early-window retry (``0.05 s`` start + ``0.01–0.04 s``
+           padding) for SO initial muscle-fiber equilibrium failures
+           (disable with ``--no-early-retry``).
 
 CLI examples::
 
@@ -70,9 +76,12 @@ from UPDATE_pipeline_progress import (
 )
 
 
-VALID_TOOLS: tuple[str, ...] = ("extload", "ik", "id", "so", "bk", "jr")
+VALID_TOOLS: tuple[str, ...] = ("extload", "ik", "bk", "id", "so", "jr")
 # Tools that iterate the selected app list. ID is excluded — HeavyHand only.
 _APP_LOOP_TOOLS: tuple[str, ...] = ("extload", "ik", "so", "jr")
+_PHASE1_TOOLS: tuple[str, ...] = ("extload", "ik", "bk")
+_DYNAMICS_TOOLS: tuple[str, ...] = ("id", "so", "jr")
+_PHASE4_TOOLS: tuple[str, ...] = ("so", "jr")
 
 
 def _log(msg: str) -> None:
@@ -618,49 +627,34 @@ def _collect_subject_work(
     return work
 
 
-def _run_one_subject(
+def _run_segment_batch(
     *,
+    phase_label: str,
     namecode: str,
-    conditions: list[str],
-    tools: list[str],
+    work: list[tuple[str, str, list[str]]],
+    phase_tools: list[str],
+    run_flags: dict,
     args,
-    raw_apps: str | None,
-    raw_segments: str | None,
 ) -> list[dict]:
-    """Run all conditions for one subject with a shared segment worker pool.
-
-    Returns the list of failed segment result dicts (empty if all ok).
-    """
-    run_flags = _run_flags_from_args(args)
-    work = _collect_subject_work(
-        namecode=namecode,
-        conditions=conditions,
-        tools=tools,
-        args=args,
-        raw_apps=raw_apps,
-        raw_segments=raw_segments,
-    )
-    workers = _resolve_workers(args.workers, len(work))
-
-    if not work:
-        _log(f"[OpenSim Pipeline] DONE  {namecode}  (no runnable segments)")
+    """Run ``phase_tools`` over ``work`` using a spawn-safe segment pool."""
+    if not work or not phase_tools:
         return []
-
-    _log(f"  workers   : {workers}  "
-         f"(shared across conditions; keep below core count if RAM-limited)")
-    _log(f"  tasks     : {len(work)}  (condition × segment)")
+    workers = _resolve_workers(args.workers, len(work))
+    n_task = len(work)
+    _log(
+        f"\n[OpenSim Pipeline] {phase_label}  tools={phase_tools}  "
+        f"workers={workers}  tasks={n_task}"
+    )
 
     failures: list[dict] = []
-    n_task = len(work)
-
     if workers == 1:
         for i_task, (condition, seg, apps) in enumerate(work, start=1):
             _log(
-                f"\n===== ({i_task}/{n_task}) "
+                f"\n===== [{phase_label}] ({i_task}/{n_task}) "
                 f"condition={condition}  seg={seg}  START ====="
             )
             result = _run_one_segment(
-                namecode, condition, seg, tools, apps, run_flags,
+                namecode, condition, seg, phase_tools, apps, run_flags,
             )
             ok = _handle_segment_result(
                 namecode=namecode,
@@ -671,20 +665,16 @@ def _run_one_subject(
             )
             if ok:
                 _log(
-                    f"===== ({i_task}/{n_task}) "
+                    f"===== [{phase_label}] ({i_task}/{n_task}) "
                     f"condition={condition}  seg={seg}  COMPLETE ====="
                 )
             else:
                 failures.append(result)
                 _log(
-                    f"===== ({i_task}/{n_task}) "
+                    f"===== [{phase_label}] ({i_task}/{n_task}) "
                     f"condition={condition}  seg={seg}  FAILED ====="
                 )
     else:
-        _log(
-            f"\n[OpenSim Pipeline] parallel subject pool  "
-            f"workers={workers}  tasks={n_task}"
-        )
         ctx = get_context("spawn")
         with ProcessPoolExecutor(
             max_workers=workers,
@@ -694,7 +684,7 @@ def _run_one_subject(
             futures = {
                 pool.submit(
                     _run_one_segment,
-                    namecode, condition, seg, tools, apps, run_flags,
+                    namecode, condition, seg, phase_tools, apps, run_flags,
                 ): (condition, seg)
                 for condition, seg, apps in work
             }
@@ -717,15 +707,367 @@ def _run_one_subject(
                 )
                 if ok:
                     _log(
-                        f"===== ({done_n}/{n_task}) "
+                        f"===== [{phase_label}] ({done_n}/{n_task}) "
                         f"condition={condition}  seg={seg}  COMPLETE ====="
                     )
                 else:
                     failures.append(result)
                     _log(
-                        f"===== ({done_n}/{n_task}) "
+                        f"===== [{phase_label}] ({done_n}/{n_task}) "
                         f"condition={condition}  seg={seg}  FAILED ====="
                     )
+    return failures
+
+
+def _collect_all_subject_ik_work(namecode: str) -> list[tuple[str, str, list[str]]]:
+    """All (condition, seg, ['MeasuredEHF']) tasks for a subject, excluding error_log."""
+    rp = ResultPaths(namecode)
+    out: list[tuple[str, str, list[str]]] = []
+    for cond in rp.conditions:
+        cp = rp.for_condition(cond)
+        cp.build_tree()
+        err_set = set(cp.error_log or [])
+        for seg in cp.all_sections():
+            if seg in err_set:
+                continue
+            out.append((cond, seg, ["MeasuredEHF"]))
+    return out
+
+
+def _ensure_chestfix_and_heavyhand(
+    namecode: str,
+    *,
+    need_heavyhand: bool,
+    args,
+) -> None:
+    """Phase 2: ensure ``SUB{n}_ChestFix.osim`` (via full-IK fitting) and HeavyHand osim."""
+    rp = ResultPaths(namecode)
+    chestfix_path = rp.chestfix_model_path()
+    refitted = False
+
+    if (not os.path.isfile(chestfix_path)) or args.refit_chest_wrap:
+        fit_workers = (
+            (os.cpu_count() or 1)
+            if args.workers == 0
+            else max(1, int(args.workers))
+        )
+        if args.dry_run:
+            _log(
+                f"\n[DRY ] Phase 2: chest_wrap_geometry_fitting({namecode}, "
+                f"workers={fit_workers}) -> {chestfix_path}"
+            )
+            refitted = True
+        else:
+            _log(
+                f"\n[OpenSim Pipeline] Phase 2: chest_wrap_geometry_fitting  "
+                f"subject={rp.sub_label}  workers={fit_workers}"
+            )
+            fitting_dir = os.path.join(
+                CODES_DIR, "b_Build_Model", "After_IK_chest_wrap_geometry_fitting",
+            )
+            if fitting_dir not in sys.path:
+                sys.path.insert(0, fitting_dir)
+            import _fitting_paths  # noqa: F401
+            from chest_ellipsoid_opt_lib import fit_chest_wrap_for_subject
+
+            payload = fit_chest_wrap_for_subject(
+                namecode, workers=fit_workers,
+            )
+            _log(
+                f"[DONE] Phase 2: chest_wrap_geometry_fitting -> "
+                f"{payload['out_osim']}  (n_ik={payload.get('n_ik_jobs')})"
+            )
+            refitted = True
+    else:
+        _log(
+            f"[SKIP] Phase 2: chest_wrap_geometry_fitting  "
+            f"(exists: {os.path.basename(chestfix_path)})"
+        )
+
+    if not need_heavyhand:
+        return
+
+    from pipeline_rules import box_kg_from_cond
+
+    weights = sorted({
+        box_kg_from_cond(c) for c in subjects[namecode]["conditions"]
+    })
+    hh_paths = [rp.model_path(f"HeavyHand_{w}kg") for w in weights]
+    chestfix_mtime = (
+        os.path.getmtime(chestfix_path)
+        if os.path.isfile(chestfix_path)
+        else 0.0
+    )
+    stale_or_missing = refitted or any(
+        (not os.path.isfile(p)) or (os.path.getmtime(p) < chestfix_mtime)
+        for p in hh_paths
+    )
+    if stale_or_missing:
+        if args.dry_run:
+            _log(
+                f"[DRY ] Phase 2: build_heavyhand_models({namecode}) from "
+                f"{os.path.basename(chestfix_path)} -> "
+                f"{[os.path.basename(p) for p in hh_paths]}"
+            )
+        else:
+            b_model_dir = os.path.join(CODES_DIR, "b_Build_Model")
+            if b_model_dir not in sys.path:
+                sys.path.insert(0, b_model_dir)
+            from add_hand_mass_model import build_heavyhand_models
+
+            _log(
+                f"[OpenSim Pipeline] Phase 2: building HeavyHand osim from "
+                f"{os.path.basename(chestfix_path)}"
+            )
+            built = build_heavyhand_models(
+                namecode, overwrite=True, add_actuators=True,
+            )
+            _log(
+                f"[DONE] Phase 2: HeavyHand osim ready ({len(built)} file(s))"
+            )
+    else:
+        _log(
+            f"[SKIP] Phase 2: HeavyHand osim up-to-date "
+            f"({len(hh_paths)} file(s))"
+        )
+
+
+def _run_early_window_retries(
+    namecode: str,
+    so_failures: list[dict],
+    *,
+    args,
+) -> set[tuple[str, str, str]]:
+    """Phase 5: retry SO initial muscle-fiber equilibrium failures from 0.05 s + pad.
+
+    Returns ``{(condition, seg, app), ...}`` keys that succeeded.
+    """
+    retry_dir = os.path.join(THIS_DIR, "troubleshoot_so", "rerun_freeze")
+    if retry_dir not in sys.path:
+        sys.path.insert(0, retry_dir)
+    from RETRY_so_early_window import (
+        EDGE_START_S,
+        _retry_worker,
+        is_freeze_stall_trouble,
+        is_interrupt_error,
+    )
+
+    candidates: list[dict] = []
+    seen: set[tuple[str, str, str]] = set()
+    for fr in so_failures:
+        if str(fr.get("tool", "")).lower() != "so":
+            continue
+        err = str(fr.get("error") or "")
+        if is_interrupt_error(err) or is_freeze_stall_trouble(fr):
+            continue
+        cond = str(fr.get("condition") or "")
+        seg = str(fr.get("seg") or "")
+        app = str(fr.get("app") or "")
+        if not cond or not seg or not app or app == "(shared)":
+            continue
+        key = (cond, seg, app)
+        if key in seen:
+            continue
+        seen.add(key)
+        candidates.append({
+            "namecode": namecode,
+            "condition": cond,
+            "segment": seg,
+            "app": app,
+            "start_time": EDGE_START_S,
+            "dry_run": False,
+        })
+
+    if not candidates:
+        return set()
+
+    n = len(candidates)
+    workers = _resolve_workers(args.workers, n)
+    _log(
+        f"\n[OpenSim Pipeline] Phase 5: early-window equilibrium retry "
+        f"(t0={EDGE_START_S} s + 0.01–0.04 s pad)  cases={n}  workers={workers}"
+    )
+
+    resolved: set[tuple[str, str, str]] = set()
+    if workers == 1:
+        for i, payload in enumerate(candidates, start=1):
+            tag = f"{payload['condition']} {payload['segment']} {payload['app']}"
+            _log(f"  [EARLY-RETRY {i}/{n}] {tag}")
+            res = _retry_worker(payload)
+            if res.get("ok"):
+                _log(f"  [EARLY-RETRY OK  ] {tag}")
+                resolved.add((
+                    payload["condition"], payload["segment"], payload["app"],
+                ))
+            else:
+                _log(f"  [EARLY-RETRY FAIL] {tag}  {res.get('error')}")
+    else:
+        ctx = get_context("spawn")
+        with ProcessPoolExecutor(
+            max_workers=workers, mp_context=ctx, max_tasks_per_child=1,
+        ) as pool:
+            futs = {pool.submit(_retry_worker, p): p for p in candidates}
+            done_n = 0
+            for fut in as_completed(futs):
+                payload = futs[fut]
+                done_n += 1
+                tag = f"{payload['condition']} {payload['segment']} {payload['app']}"
+                try:
+                    res = fut.result()
+                except Exception as exc:
+                    res = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+                if res.get("ok"):
+                    _log(f"  [EARLY-RETRY OK  ] ({done_n}/{n}) {tag}")
+                    resolved.add((
+                        payload["condition"], payload["segment"], payload["app"],
+                    ))
+                else:
+                    _log(f"  [EARLY-RETRY FAIL] ({done_n}/{n}) {tag}  {res.get('error')}")
+
+    return resolved
+
+
+def _run_one_subject(
+    *,
+    namecode: str,
+    conditions: list[str],
+    tools: list[str],
+    args,
+    raw_apps: str | None,
+    raw_segments: str | None,
+) -> list[dict]:
+    """Run all conditions for one subject in phased order:
+
+    Phase 1: ExtLoad + IK + BK (with full-subject IK barrier if ChestFix needs fitting)
+    Phase 2: ``chest_wrap_geometry_fitting`` (→ ``SUB{n}_ChestFix.osim``) + HeavyHand osim
+    Phase 3: ID (HeavyHand only, immediately after HeavyHand osim so BK+ID are ready for RiCTO)
+    Phase 4: SO + JR (using ChestFix-based models)
+    Phase 5: Early-window equilibrium auto-retry for SO failures (0.05 s + padding)
+    """
+    run_flags = _run_flags_from_args(args)
+    work = _collect_subject_work(
+        namecode=namecode,
+        conditions=conditions,
+        tools=tools,
+        args=args,
+        raw_apps=raw_apps,
+        raw_segments=raw_segments,
+    )
+    if not work:
+        _log(f"[OpenSim Pipeline] DONE  {namecode}  (no runnable segments)")
+        return []
+
+    rp = ResultPaths(namecode)
+    phase1_tools = [t for t in tools if t in _PHASE1_TOOLS]
+    has_dynamics = any(t in tools for t in _DYNAMICS_TOOLS)
+    has_id = "id" in tools
+    phase4_tools = [t for t in tools if t in _PHASE4_TOOLS]
+    need_chestfix_fit = has_dynamics and (
+        (not os.path.isfile(rp.chestfix_model_path())) or args.refit_chest_wrap
+    )
+
+    failures: list[dict] = []
+
+    # ── Phase 1: ExtLoad + IK + BK ───────────────────────────────
+    if need_chestfix_fit:
+        # Full-subject IK barrier: chest_wrap_geometry_fitting must see ALL
+        # valid IK trials of this subject (all conditions, excluding error_log).
+        all_ik_work = _collect_all_subject_ik_work(namecode)
+        ik_flags = dict(run_flags)
+        if "ik" not in phase1_tools:
+            ik_flags["skip_existing"] = True
+        _log(
+            f"[OpenSim Pipeline] Phase 1 (Full-Subject IK Barrier for "
+            f"chest_wrap_geometry_fitting): {len(all_ik_work)} trial(s)"
+        )
+        failures.extend(
+            _run_segment_batch(
+                phase_label="Phase1-IK-All",
+                namecode=namecode,
+                work=all_ik_work,
+                phase_tools=["ik"],
+                run_flags=ik_flags,
+                args=args,
+            )
+        )
+        remaining_p1 = [t for t in phase1_tools if t != "ik"]
+        if remaining_p1:
+            failures.extend(
+                _run_segment_batch(
+                    phase_label="Phase1-ExtLoad-BK",
+                    namecode=namecode,
+                    work=work,
+                    phase_tools=remaining_p1,
+                    run_flags=run_flags,
+                    args=args,
+                )
+            )
+    elif phase1_tools:
+        failures.extend(
+            _run_segment_batch(
+                phase_label="Phase1-ExtLoad-IK-BK",
+                namecode=namecode,
+                work=work,
+                phase_tools=phase1_tools,
+                run_flags=run_flags,
+                args=args,
+            )
+        )
+
+    # ── Phase 2: chest_wrap_geometry_fitting + HeavyHand osim ────
+    if has_dynamics:
+        need_hh = has_id or any(ID_APP in apps for _, _, apps in work)
+        _ensure_chestfix_and_heavyhand(
+            namecode, need_heavyhand=need_hh, args=args,
+        )
+
+    # ── Phase 3: ID (HeavyHand only; right after HeavyHand osim) ─
+    if has_id:
+        id_work = [(c, s, apps) for c, s, apps in work if ID_APP in apps]
+        failures.extend(
+            _run_segment_batch(
+                phase_label="Phase3-ID",
+                namecode=namecode,
+                work=id_work,
+                phase_tools=["id"],
+                run_flags=run_flags,
+                args=args,
+            )
+        )
+
+    # ── Phase 4: SO + JR ─────────────────────────────────────────
+    so_jr_failures: list[dict] = []
+    if phase4_tools:
+        so_jr_failures = _run_segment_batch(
+            phase_label="Phase4-SO-JR",
+            namecode=namecode,
+            work=work,
+            phase_tools=phase4_tools,
+            run_flags=run_flags,
+            args=args,
+        )
+
+    # ── Phase 5: Early-window equilibrium auto-retry ─────────────
+    if (
+        so_jr_failures
+        and ("so" in phase4_tools)
+        and (not args.dry_run)
+        and (not args.no_run_so)
+        and (not args.no_early_retry)
+    ):
+        resolved_keys = _run_early_window_retries(
+            namecode, so_jr_failures, args=args,
+        )
+        if resolved_keys:
+            so_jr_failures = [
+                fr for fr in so_jr_failures
+                if (
+                    str(fr.get("condition") or ""),
+                    str(fr.get("seg") or ""),
+                    str(fr.get("app") or ""),
+                ) not in resolved_keys
+            ]
+    failures.extend(so_jr_failures)
 
     if (not args.dry_run) and (not args.no_trouble_sheet):
         try:
@@ -747,7 +1089,7 @@ def _run_one_subject(
 
     _log(
         f"[OpenSim Pipeline] DONE  {namecode}  "
-        f"conditions={len(conditions)}  tasks={n_task}  "
+        f"conditions={len(conditions)}  tasks={len(work)}  "
         f"failures={len(failures)}"
     )
     return failures
@@ -849,6 +1191,16 @@ def main() -> None:
                         help="Only write BK setup XMLs, do not execute the tool")
     parser.add_argument("--no-run-jr", action="store_true",
                         help="Only write JR setup XMLs, do not execute the tool")
+    parser.add_argument(
+        "--refit-chest-wrap", action="store_true",
+        help="Force re-running chest_wrap_geometry_fitting (and HeavyHand osim "
+             "rebuild) across all subject IK trials even if SUB{n}_ChestFix.osim exists.",
+    )
+    parser.add_argument(
+        "--no-early-retry", action="store_true",
+        help="Disable automatic Phase 5 early-window (0.05 s + padding) retry "
+             "for SO initial muscle-fiber equilibrium failures.",
+    )
     args = parser.parse_args()
 
     if args.workers < 0:
