@@ -60,12 +60,18 @@ JR_COLS = {
 def _subject_model(namecode: str, variant: str) -> str:
     rp = ResultPaths(namecode)
     sub = rp.sub_label
-    if variant.upper() == "A":
+    v = variant.upper()
+    if v in ("A_V2", "V2"):
+        return os.path.join(
+            rp.model_dir, TROUBLESHOOT_SO_DIRNAME,
+            "chest_wrap_geometry_fitting", f"{sub}_ChestFix_v2.osim",
+        )
+    if v == "A":
         model_osim = os.path.join(rp.model_dir, f"{sub}_ChestFix.osim")
         if os.path.isfile(model_osim):
             return model_osim
         return os.path.join(chest_out_dir(namecode, "A"), f"{sub}_ChestFix.osim")
-    if variant.upper() == "B":
+    if v == "B":
         return os.path.join(chest_out_dir(namecode, "B"), f"{sub}_ChestVia.osim")
     raise ValueError(variant)
 
@@ -75,7 +81,13 @@ def _variant_dirs(case: dict, variant: str) -> dict[str, str]:
     rp = ResultPaths(case["namecode"])
     cp = ConditionPaths(rp, case["condition"])
     section = cp.seg_to_section(case["segment"])
-    approach = "chest_wrap_geometry_fitting" if variant.upper() == "A" else f"chest_wrap_{variant}"
+    v = variant.upper()
+    if v in ("A_V2", "V2"):
+        approach = "chest_wrap_geometry_fitting_v2"
+    elif v == "A":
+        approach = "chest_wrap_geometry_fitting"
+    else:
+        approach = f"chest_wrap_{variant}"
     so_canon = cp.so_dir(section, case["app"])
     jr_canon = cp.jr_dir(section, case["app"])
     return {
@@ -87,29 +99,44 @@ def _variant_dirs(case: dict, variant: str) -> dict[str, str]:
 
 
 def _run_so_jr(case: dict, model_path: str, dirs: dict[str, str], *,
-               skip_jr: bool, timeout_s: float | None) -> dict:
+               skip_jr: bool, timeout_s: float | None,
+               skip_existing: bool = False) -> dict:
     rp = ResultPaths(case["namecode"])
     cp = ConditionPaths(rp, case["condition"])
     seg, app = case["segment"], case["app"]
     info = {"so": "ok", "jr": "skipped" if skip_jr else "ok"}
     os.makedirs(dirs["so"], exist_ok=True)
-    try:
-        prepare_so_setup(cp=cp, rp=rp, seg=seg, app=app, model_path=model_path,
-                         results_dir=dirs["so"])
-        run_so(cp=cp, rp=rp, seg=seg, app=app, timeout_s=timeout_s,
-               model_path=model_path, results_dir=dirs["so"])
-    except Exception as exc:  # noqa: BLE001
-        info["so"] = f"fail: {exc}"
-        return info
+    so_force = os.path.join(
+        dirs["so"],
+        f"{rp.sub_label}_{case['condition']}_{seg}_{app}_StaticOptimization_force.sto",
+    )
+    if skip_existing and os.path.isfile(so_force):
+        info["so"] = "existing"
+    else:
+        try:
+            prepare_so_setup(cp=cp, rp=rp, seg=seg, app=app, model_path=model_path,
+                             results_dir=dirs["so"])
+            run_so(cp=cp, rp=rp, seg=seg, app=app, timeout_s=timeout_s,
+                   model_path=model_path, results_dir=dirs["so"])
+        except Exception as exc:  # noqa: BLE001
+            info["so"] = f"fail: {exc}"
+            return info
     if not skip_jr:
         os.makedirs(dirs["jr"], exist_ok=True)
-        try:
-            prepare_jr_setup(cp=cp, rp=rp, seg=seg, app=app, model_path=model_path,
-                             results_dir=dirs["jr"], so_results_dir=dirs["so"])
-            run_jr(cp=cp, rp=rp, seg=seg, app=app, timeout_s=timeout_s,
-                   model_path=model_path, results_dir=dirs["jr"])
-        except Exception as exc:  # noqa: BLE001
-            info["jr"] = f"fail: {exc}"
+        jr_sto = os.path.join(
+            dirs["jr"],
+            f"{rp.sub_label}_{case['condition']}_{seg}_{app}_JointReaction_ReactionLoads.sto",
+        )
+        if skip_existing and os.path.isfile(jr_sto):
+            info["jr"] = "existing"
+        else:
+            try:
+                prepare_jr_setup(cp=cp, rp=rp, seg=seg, app=app, model_path=model_path,
+                                 results_dir=dirs["jr"], so_results_dir=dirs["so"])
+                run_jr(cp=cp, rp=rp, seg=seg, app=app, timeout_s=timeout_s,
+                       model_path=model_path, results_dir=dirs["jr"])
+            except Exception as exc:  # noqa: BLE001
+                info["jr"] = f"fail: {exc}"
     return info
 
 
@@ -240,11 +267,12 @@ def decide(namecode: str) -> dict:
     return out
 
 
-def _run_one_trial(task: tuple[dict, str, str, bool, float | None]) -> dict:
-    case, var, model, skip_jr, timeout_s = task
+def _run_one_trial(task: tuple[dict, str, str, bool, float | None, bool]) -> dict:
+    case, var, model, skip_jr, timeout_s, skip_existing = task
     dirs = _variant_dirs(case, var)
     status = _run_so_jr(
         case, model, dirs, skip_jr=skip_jr, timeout_s=timeout_s,
+        skip_existing=skip_existing,
     )
     base_jr = _jr_sto(case, dirs["jr_canon"])
     var_jr = _jr_sto(case, dirs["jr"])
@@ -277,6 +305,7 @@ def main() -> int:
     p.add_argument("--limit", type=int, default=4)
     add_case_source_args(p)
     p.add_argument("--skip-jr", action="store_true")
+    p.add_argument("--skip-existing", action="store_true")
     p.add_argument("--timeout", type=float, default=120.0)
     p.add_argument("--workers", type=int, default=1, help="Parallel worker processes (default: 1)")
     p.add_argument("--decide-only", action="store_true")
@@ -324,7 +353,7 @@ def main() -> int:
         elif args.workers > 1:
             t0 = time.time()
             total = len(cases)
-            tasks = [(case, var, model, args.skip_jr, args.timeout) for case in cases]
+            tasks = [(case, var, model, args.skip_jr, args.timeout, args.skip_existing) for case in cases]
             done = 0
             with ProcessPoolExecutor(max_workers=args.workers) as ex:
                 futs = {ex.submit(_run_one_trial, t): t[0] for t in tasks}
@@ -339,7 +368,7 @@ def main() -> int:
             for case in cases:
                 tag = f"{case['condition']}_{case['segment']}_{case['app']}"
                 print(f"[compare] {var} {tag}", flush=True)
-                trials.append(_run_one_trial((case, var, model, args.skip_jr, args.timeout)))
+                trials.append(_run_one_trial((case, var, model, args.skip_jr, args.timeout, args.skip_existing)))
         variant_payloads[var] = {"model": model, "trials": trials}
 
     payload = stamped_payload(
@@ -348,11 +377,13 @@ def main() -> int:
         sub_label=sub,
         variants=variant_payloads,
     )
-    out = os.path.join(cmp_dir, f"so_jr_{sub}.json")
+    suffix = "_v2" if all(v in ("A_V2", "V2") for v in variants) else ""
+    out = os.path.join(cmp_dir, f"so_jr_{sub}{suffix}.json")
     write_json(out, payload)
     print(f"[compare] → {out}")
-    dec = decide(args.namecode)
-    print(f"[decision] preferred={dec['decision']['preferred']}")
+    if not suffix:
+        dec = decide(args.namecode)
+        print(f"[decision] preferred={dec['decision']['preferred']}")
     return 0
 
 

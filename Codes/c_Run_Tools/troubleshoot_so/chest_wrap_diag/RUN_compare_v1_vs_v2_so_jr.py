@@ -207,7 +207,15 @@ def _compare_pair_files(case: dict[str, Any]) -> dict[str, Any]:
         df1, _ = read_opensim_storage(jr1_p)
         df2, _ = read_opensim_storage(jr2_p)
         df1, df2 = _align_df(df1, df2)
-        jr_m: dict[str, Any] = {}
+        # Drop frames where either side has non-finite JR values (e.g. a single
+        # NaN frame in an orig baseline file); same frames removed from both sides.
+        jr_cols_present = [c for c in JR_COLS.values() if c in df1.columns and c in df2.columns]
+        keep = (
+            np.isfinite(df1[jr_cols_present].to_numpy(dtype=float)).all(axis=1)
+            & np.isfinite(df2[jr_cols_present].to_numpy(dtype=float)).all(axis=1)
+        )
+        jr_m: dict[str, Any] = {"n_dropped_nonfinite_frames": int((~keep).sum())}
+        df1, df2 = df1[keep], df2[keep]
         vecs1, vecs2 = [], []
         for k, col in JR_COLS.items():
             if col in df1.columns and col in df2.columns:
@@ -284,9 +292,18 @@ def _summarize_and_write(results: list[dict[str, Any]], out_dir: str) -> None:
         act_all = np.array([r["metrics"]["so_activation"]["all_muscles_rmse"] for r in sub_rows if r["metrics"].get("so_activation")])
         act_chest = np.array([r["metrics"]["so_activation"]["chest_muscles_rmse"] for r in sub_rows if r["metrics"].get("so_activation")])
         act_ld = np.array([r["metrics"]["so_activation"]["ld_l45_rmse"] for r in sub_rows if r["metrics"].get("so_activation")])
+        base_n = np.array([r["metrics"]["jr"]["mag"]["base_peak_N"] for r in sub_rows], dtype=float)
+        pdiff_n = np.array([r["metrics"]["jr"]["mag"]["peak_diff_N"] for r in sub_rows], dtype=float)
+        rmse_n = np.array([r["metrics"]["jr"]["mag"]["rmse_N"] for r in sub_rows], dtype=float)
         t_stat, p_val = stats.ttest_1samp(mag_pct, 0.0) if len(mag_pct) >= 2 else (np.nan, np.nan)
         return {
             "n": len(sub_rows),
+            "jr_mag_base_peak_N_mean": round(float(np.mean(base_n)), 1),
+            "jr_mag_peak_diff_N_mean": round(float(np.mean(pdiff_n)), 2),
+            "jr_mag_peak_diff_N_sd": round(float(np.std(pdiff_n, ddof=1)) if len(pdiff_n) > 1 else 0.0, 2),
+            "jr_mag_peak_diff_N_max_abs": round(float(np.max(np.abs(pdiff_n))), 2),
+            "jr_mag_rmse_N_mean": round(float(np.mean(rmse_n)), 2),
+            "jr_mag_rmse_N_max": round(float(np.max(rmse_n)), 2),
             "jr_mag_peak_diff_pct_mean": round(float(np.mean(mag_pct)), 3),
             "jr_mag_peak_diff_pct_sd": round(float(np.std(mag_pct, ddof=1)) if len(mag_pct) > 1 else 0.0, 3),
             "jr_mag_peak_diff_pct_max_abs": round(float(np.max(np.abs(mag_pct))), 3),
@@ -310,6 +327,14 @@ def _summarize_and_write(results: list[dict[str, Any]], out_dir: str) -> None:
     payload = {
         "n_selected": len(results),
         "n_valid_pairs": len(valid),
+        "definitions": {
+            "jr_mag": "L5-S1 joint reaction magnitude per frame = sqrt(fx^2 + fy^2 + fz^2); peak = max over frames",
+            "peak_diff_N": "v2_peak_N - base_peak_N (per trial)",
+            "peak_diff_pct": "100 * (v2_peak_N - base_peak_N) / base_peak_N (per trial); subject/pooled values are the mean of per-trial percentages",
+            "rmse_N": "RMSE of the magnitude time series, v2 vs baseline, after dropping non-finite frames",
+            "rmse_pct_peak": "100 * rmse_N / base_peak_N (per trial)",
+            "base": "v1 for SUB2/5/7/8, ORIG for SUB3/4/6",
+        },
         "overall": overall,
         "per_subject": per_sub,
         "trials": results,
