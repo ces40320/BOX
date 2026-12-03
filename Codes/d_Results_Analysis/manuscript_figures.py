@@ -31,7 +31,10 @@ from analysis_utils import (  # noqa: E402
     result_paths,
     rows_to_matrix,
 )
-from stats_io import manuscript_figures_dir, ricto_summary_xlsx, stats_long_dir  # noqa: E402
+from stats_io import ricto_figures_dir, ricto_summary_xlsx, stats_long_dir  # noqa: E402
+
+# Legacy alias used in older call sites / docs
+manuscript_figures_dir = ricto_figures_dir
 
 MANUSCRIPT_DPI = 300
 
@@ -338,7 +341,7 @@ def _load_timing_abserr_suball(
 
 
 def process_suball_timing_figure(*, dpi: int = MANUSCRIPT_DPI) -> dict:
-    """Write SUBALL Fig-RiCTO-2 under ``_figures/RiCTO_manuscript/SUBALL/``."""
+    """Write SUBALL Fig-RiCTO-2 under ``Figures/RiCTO/SUBALL/``."""
     write_manuscript_readme()
     df, used = _load_timing_abserr_suball()
     path: Optional[Path] = None
@@ -517,7 +520,7 @@ def _nm_to_pct_bw_h(
 
 
 def _ehf_suball_roster() -> list[dict]:
-    """Same eligibility as ``_figures/EHF/SUBALL`` mean±std rebuild."""
+    """Same eligibility as ``Figures/EHF/SUBALL`` mean±std rebuild."""
     from figure_outputs import (
         filter_eligible_with_analysis,
         load_pipeline_eligible_subjects,
@@ -616,14 +619,12 @@ def plot_ehf_suball_bw_panel(
 ) -> Optional[Path]:
     """SUBALL Fig-EHF panel: %BW mean±std curves + Q RMSE mean±SD bars.
 
-    Saves under ``Analysis/Asymmetric/_figures/EHF/SUBALL/``.
+    Saves under ``Analysis/Asymmetric/Figures/RiCTO/SUBALL/``.
     """
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-
-    from figure_outputs import figures_suball_dir
 
     roster_list = list(roster) if roster is not None else _ehf_suball_roster()
     if not roster_list:
@@ -647,7 +648,6 @@ def plot_ehf_suball_bw_panel(
         ax0.fill_between(x, mean - std, mean + std, color=sty["color"], alpha=0.15)
     ax0.set_xlabel("Time (%)", fontname="Arial", fontsize=14)
     ax0.set_ylabel(f"EHF {axis} (%BW)", fontname="Arial", fontsize=14)
-    # Match _figures/EHF/SUBALL naming: "{axis} {hand} {section} (SUBALL n=…)"
     stem = f"{axis}_{hand}_{section}"
     n_sub = len(set(used))
     ax0.set_title(
@@ -694,14 +694,16 @@ def plot_ehf_suball_bw_panel(
 
     fig.tight_layout()
     # e.g. SUBALL_Fig-EHF-1_Resultant_L_AB.png (axis visible in filename)
-    out = figures_suball_dir("EHF") / f"SUBALL_{fig_id}_{stem}.png"
+    out_dir = ricto_figures_dir() / "SUBALL"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / f"SUBALL_{fig_id}_{stem}.png"
     _save(fig, out, dpi=dpi)
     plt.close(fig)
     return out
 
 
 def process_suball_ehf_figures(*, dpi: int = MANUSCRIPT_DPI) -> dict:
-    """Write Fig-EHF-1..4 (BW-normalized) for AB/BC/CA to ``_figures/EHF/SUBALL/``."""
+    """Write Fig-EHF-1..4 (BW-normalized) for AB/BC/CA to ``Figures/RiCTO/SUBALL/``."""
     roster = _ehf_suball_roster()
     specs = [
         ("Fig-EHF-1", "Resultant"),
@@ -760,7 +762,7 @@ def _l5s1_normalize_arr(arr: np.ndarray, axis: str, e: dict) -> np.ndarray:
 
 
 def _l5s1_suball_roster() -> list[dict]:
-    """Same eligibility as ``_figures/L5S1/SUBALL`` mean±std rebuild."""
+    """Same eligibility as ``Figures/L5S1/SUBALL`` mean±std rebuild."""
     from figure_outputs import (
         filter_eligible_with_analysis,
         load_pipeline_eligible_subjects,
@@ -859,14 +861,12 @@ def plot_l5s1_suball_bw_panel(
     """SUBALL L5S1 panel: BW-normalized mean±std + Q RMSE mean±SD bars.
 
     Force → %BW; Moment → %BW·H (M / (m g h) × 100).
-    Saves under ``Analysis/Asymmetric/_figures/L5S1/SUBALL/``.
+    Saves under ``Analysis/Asymmetric/Figures/RiCTO/SUBALL/``.
     """
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-
-    from figure_outputs import figures_suball_dir
 
     roster_list = list(roster) if roster is not None else _l5s1_suball_roster()
     if not roster_list:
@@ -936,7 +936,9 @@ def plot_l5s1_suball_bw_panel(
         _setup_ax(ax1)
 
     fig.tight_layout()
-    out = figures_suball_dir("L5S1") / f"SUBALL_{fig_id}_{stem}.png"
+    out_dir = ricto_figures_dir() / "SUBALL"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    out = out_dir / f"SUBALL_{fig_id}_{stem}.png"
     _save(fig, out, dpi=dpi)
     plt.close(fig)
     return out
@@ -1101,20 +1103,22 @@ def plot_l5s1_peak_panel(namecode: str, *, dpi: int = MANUSCRIPT_DPI) -> Optiona
 
 
 def write_manuscript_readme() -> Path:
-    root = manuscript_figures_dir()
-    text = """# RiCTO manuscript figures
+    root = ricto_figures_dir()
+    text = """# Figures/RiCTO — QC figures
 
-Official / report-ready copies (dpi 300). Regenerable pipeline plots remain under `_figures/{EHF,L5S1,Residual}/`.
+Regenerable QC / report panels (dpi 300). Domain mean±std QC lives under `Figures/{EHF,L5S1,Residual}/`.
+Paper packaging (shortcuts, composites) goes to `Figures/for_documents/` — not here.
 
 | ID | Script | Data |
 |----|--------|------|
 | Fig-RiCTO-1 | `manuscript_figures.plot_ricto_optimization_triplet` | RiCTO TimeSeries + ExtLoad |
-| Fig-RiCTO-2 | `manuscript_figures.plot_timing_abserr_bars` | `_stats/long/timing_abserr_*.csv` |
-| Fig-RiCTO-2 (SUBALL) | `manuscript_figures.process_suball_timing_figure` | stacked `timing_abserr_SUBALL.csv` → `RiCTO_manuscript/SUBALL/` |
+| Fig-RiCTO-2 | `manuscript_figures.plot_timing_abserr_bars` | `Statistics/long/timing_abserr_*.csv` |
+| Fig-RiCTO-2 (SUBALL) | `manuscript_figures.process_suball_timing_figure` | `timing_abserr_SUBALL.csv` → `Figures/RiCTO/SUBALL/` |
 | Fig-EHF-1..4 | `manuscript_figures.plot_ehf_resultant_rmse_panel` | EHF timeseries + RMSE_all_apps |
-| Fig-EHF-1..4 (SUBALL) | `manuscript_figures.process_suball_ehf_figures` | BW-normalized (%BW) → `_figures/EHF/SUBALL/` |
+| Fig-EHF-1..4 (SUBALL) | `manuscript_figures.process_suball_ehf_figures` | BW-normalized → `Figures/RiCTO/SUBALL/` |
 | Fig-L5S1-1 | `manuscript_figures.plot_l5s1_force_panel` | L5S1 Force_Resultant |
 | Fig-L5S1-2 | `manuscript_figures.plot_l5s1_peak_panel` | L5S1 peaks long table |
+| Opt steps | `plot_ricto_opt_steps.py` | `Figures/RiCTO/{SUB}_{cond}_{seg}/` |
 
 Style: Arial 14/11, `APP_PLOT_STYLE` (MeasuredEHF black dashed, HeavyHand red, preRiCTO darkorange, postRiCTO blue). Fig-RiCTO-2: RiCTO `#6666FF`, Box Trajectory `#FF6666`, axis fonts 28 pt.
 """
@@ -1152,17 +1156,17 @@ def main() -> None:
     ap.add_argument(
         "--suball-ehf",
         action="store_true",
-        help="Write BW-normalized Fig-EHF-1..4 to _figures/EHF/SUBALL",
+        help="Write BW-normalized Fig-EHF-1..4 to Figures/RiCTO/SUBALL",
     )
     ap.add_argument(
         "--suball-l5s1",
         action="store_true",
-        help="Write BW-normalized Fig-L5S1 F/M panels to _figures/L5S1/SUBALL",
+        help="Write BW-normalized Fig-L5S1 F/M panels to Figures/RiCTO/SUBALL",
     )
     ap.add_argument(
         "--suball-timing",
         action="store_true",
-        help="Write Fig-RiCTO-2 to _figures/RiCTO_manuscript/SUBALL",
+        help="Write Fig-RiCTO-2 to Figures/RiCTO/SUBALL",
     )
     args = ap.parse_args()
     if args.suball_ehf:

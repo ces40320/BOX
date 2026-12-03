@@ -1,7 +1,7 @@
-# Statistics report template (Asymmetric / RiCTO)
+﻿# Statistics report template (Asymmetric / RiCTO)
 
 Fill one instance per subject (or SUBALL).  
-Save to: `Analysis/Asymmetric/_stats/reports/SUB{n}_stats_report.md`  
+Save to: `Analysis/Asymmetric/Statistics/reports/SUB{n}_stats_report.md`  
 (or `SUBALL_stats_report.md`).
 
 Format mirrors Symmetric AddBiomech jamovi /  
@@ -46,7 +46,7 @@ Replace all `{{…}}` placeholders. Delete unused subsections rather than leavin
 
 ### 3.1 EHF RMSE (Resultant)
 
-Source: `_stats/long/…` or `lmm_long_template_EHF_RMSE_{{SUB}}.csv`.
+Source: `Statistics/long/…` or `lmm_long_EHF_RMSE_{{SUB}}.csv`.
 
 | App | n | RMSE_full mean±SD | Q1 | Q2 | Q3 | Q4 |
 |-----|---|-------------------|----|----|----|-----|
@@ -78,7 +78,7 @@ Optional: split by `tempo_bpm`, `mass_kg`, `hand`, `section`.
 
 ### 4.1 Timing absolute error
 
-Source: `_stats/long/timing_abserr_*.csv`.
+Source: `Statistics/long/timing_abserr_*.csv`.
 
 | Method | Event | mean\|err\|±SD (s) | by tempo notes |
 |--------|-------|--------------------|----------------|
@@ -91,7 +91,7 @@ QC: rows with `|err_onset|` or `|err_offset|` > 0.30 s → list under §7.
 
 ### 4.2 Bland–Altman
 
-Source: `_stats/models/BlandAltman_*.csv` (+ PNG under same folder or `RiCTO_manuscript/`).
+Source: `Statistics/models/BlandAltman_*.csv` (+ PNG under `Figures/RiCTO/`).
 
 | Contrast | n | Bias | LoA low | LoA high | Figure |
 |----------|---|------|---------|----------|--------|
@@ -136,13 +136,13 @@ F(…) = …, p = …		…
 | MeasuredEHF − postRiCTO | | | | |
 | HeavyHand − postRiCTO | | | | |
 
-Raw tables: `_stats/models/rmANOVA_*.csv`.
+Raw tables: `Statistics/models/rmANOVA_*.csv`.
 
 ### 5.2 OLS (single subject, Path B)
 
 If only one subject in this report:
 
-- File: `_stats/SUB{{n}}_OLS_Resultant_RMSE.txt` (or models/)
+- File: `Statistics/models/SUB{{n}}_OLS_Resultant_RMSE.txt` (or models/)
 - Formula: `RMSE_full ~ C(app)*C(tempo_bpm)*C(mass_kg)+C(hand)` (EHF Resultant)
 - Summary (paste key coefficients / F tests):
 
@@ -157,7 +157,7 @@ Skip this section for single-subject reports.
 - Cohort: subjects on SUBALL roster (`pipeline_progress` all_done + on-disk CSVs)
 - Formula: `value ~ C(app) * C(tempo_bpm) + scale(mass_norm) + (1|sub)`
 - Outcome: {{RMSE_full | timing_abserr | …}}
-- Fixed effects table (source `_stats/models/LMM_*.csv`):
+- Fixed effects table (source `Statistics/models/LMM_*.csv`):
 
 | Term | Coef | SE | z/t | p |
 |------|------|----|-----|---|
@@ -174,13 +174,13 @@ Link relative to `Analysis/Asymmetric/` (or absolute Dropbox path if needed).
 
 | ID | Path | Notes |
 |----|------|-------|
-| Fig-RiCTO-1 | `_figures/RiCTO_manuscript/Fig-RiCTO-1.png` | w*(t) triplet |
-| Fig-RiCTO-2 | `_figures/RiCTO_manuscript/Fig-RiCTO-2.png` | timing abs err |
-| Fig-EHF-1 | `_figures/RiCTO_manuscript/Fig-EHF-1.png` | Resultant + RMSE Q |
-| Fig-L5S1-1 | `_figures/RiCTO_manuscript/Fig-L5S1-1.png` | Force_Resultant |
-| Fig-L5S1-2 | `_figures/RiCTO_manuscript/Fig-L5S1-2.png` | peaks + ANOVA marks |
+| Fig-RiCTO-1 | `Figures/RiCTO/SUB{{n}}/Fig-RiCTO-1.png` | w*(t) triplet |
+| Fig-RiCTO-2 | `Figures/RiCTO/SUB{{n}}/Fig-RiCTO-2.png` | timing abs err |
+| Fig-EHF-1 | `Figures/RiCTO/SUB{{n}}/Fig-EHF-1.png` | Resultant + RMSE Q |
+| Fig-L5S1-1 | `Figures/RiCTO/SUB{{n}}/Fig-L5S1-1.png` | Force_Resultant |
+| Fig-L5S1-2 | `Figures/RiCTO/SUB{{n}}/Fig-L5S1-2.png` | peaks + ANOVA marks |
 
-Pipeline regenerable copies may also live under `_figures/EHF|L5S1/…`.
+Domain QC mean±std live under `Figures/EHF|L5S1/…`. Document shortcuts go to `Figures/for_documents/`.
 
 ---
 
@@ -214,3 +214,4 @@ F(1.45, 27.49) = 211, p < 0.001		significant
 
 jamovi omv columns historically: `rms_app*`, `max_app*`, `pktime_app*` for APP1/2/4.  
 Asymmetric reports use **MeasuredEHF / HeavyHand / preRiCTO / postRiCTO** names only.
+

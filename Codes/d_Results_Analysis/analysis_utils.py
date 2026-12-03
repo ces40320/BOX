@@ -92,8 +92,22 @@ def ensure_domain_dirs(domain: str, apps: Sequence[str], axes: Sequence[str]) ->
         (root / app / "_metrics").mkdir(parents=True, exist_ok=True)
 
 
+def figures_root() -> Path:
+    """``Analysis/Asymmetric/Figures`` (domain QC + RiCTO QC + for_documents)."""
+    d = analysis_asymmetric_root() / "Figures"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
 def figures_dir(domain: str) -> Path:
-    d = analysis_asymmetric_root() / "_figures" / domain
+    d = figures_root() / domain
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def for_documents_dir() -> Path:
+    """Paper/presentation packaging only (shortcuts, composites) — not pipeline QC."""
+    d = figures_root() / "for_documents"
     d.mkdir(parents=True, exist_ok=True)
     return d
 

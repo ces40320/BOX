@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Jamovi-style statistics markdown reports for RiCTO / Asymmetric Results.
 
-Primary audience: read ``Analysis/Asymmetric/_stats/reports/*.md`` only.
-Folder glossary: ``Analysis/Asymmetric/_stats/README.md``.
+Primary audience: read ``Analysis/Asymmetric/Statistics/reports/*.md`` only.
+Folder glossary: ``Analysis/Asymmetric/Statistics/README.md``.
 """
 
 from __future__ import annotations
@@ -24,7 +24,7 @@ for _p in (str(_CODES), str(_RESULTS), str(_HERE)):
 
 from analysis_utils import result_paths  # noqa: E402
 from stats_io import (  # noqa: E402
-    manuscript_figures_dir,
+    ricto_figures_dir,
     stats_long_dir,
     stats_models_dir,
     stats_reports_dir,
@@ -358,7 +358,7 @@ def render_subject_report(namecode: str) -> Path:
     ]
 
     # Figures
-    fig_dir = manuscript_figures_dir() / sub
+    fig_dir = ricto_figures_dir() / sub
     lines += ["## 6. Figures", ""]
     lines.append("| ID | Path |")
     lines.append("|----|------|")
@@ -373,7 +373,7 @@ def render_subject_report(namecode: str) -> Path:
         "Fig-L5S1-2",
     ):
         p = fig_dir / f"{fig_id}.png"
-        rel = f"_figures/RiCTO_manuscript/{sub}/{fig_id}.png"
+        rel = f"Figures/RiCTO/{sub}/{fig_id}.png"
         status = "ok" if p.is_file() else "missing"
         lines.append(f"| {fig_id} | `{rel}` ({status}) |")
     lines.append("")
@@ -539,8 +539,10 @@ def render_all_available() -> list[str]:
     subs = set()
     for p in stats_long_dir().glob("timing_abserr_SUB*.csv"):
         subs.add(p.stem.replace("timing_abserr_", ""))
-    for p in stats_long_dir().glob("lmm_long_template_EHF_RMSE_SUB*.csv"):
-        subs.add(p.stem.replace("lmm_long_template_EHF_RMSE_", ""))
+    for p in stats_long_dir().glob("lmm_long_EHF_RMSE_SUB*.csv"):
+        stem = p.stem.replace("lmm_long_EHF_RMSE_", "")
+        if stem != "SUBALL":
+            subs.add(stem)
     for sub in sorted(subs):
         nc = None
         want = sub.upper().replace("SUB", "")

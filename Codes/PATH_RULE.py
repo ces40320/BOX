@@ -76,9 +76,10 @@ TROUBLESHOOT_SO_APPROACHES: tuple[str, ...] = (
     "wrap_fbp",       # 근육 경로를 관절각 함수로 바꾼 트라이얼 전용 osim
 )
 # _diagnosis 하위 전용 폴더 (SO 결과 하위폴더에는 없음)
+# quality_check / wrap_* / rerun_freeze Analysis archives are historical only —
+# keep pipeline_state (+ chest_wrap written by wrap geometry tools).
 DIAGNOSIS_SUBDIRS: tuple[str, ...] = (
     "pipeline_state",  # 코드가 읽고 쓰는 파이프라인 상태 파일 (progress / trouble / freeze times)
-    "quality_check",   # 원인 분석 산출물 (IK·ID·스케일링·SO 로그 교차)
     "pipeline_runs",   # 배치 실행 / 게이트 감시 로그
 )
 

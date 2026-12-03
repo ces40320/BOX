@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Shared paths under Analysis/Asymmetric/_stats/."""
+"""Shared paths under Analysis/Asymmetric/Statistics and Figures/RiCTO."""
 
 from __future__ import annotations
 
@@ -13,11 +13,11 @@ for _p in (str(_CODES), str(_RESULTS), str(_HERE)):
     if _p not in sys.path:
         sys.path.insert(0, _p)
 
-from analysis_utils import analysis_asymmetric_root  # noqa: E402
+from analysis_utils import analysis_asymmetric_root, figures_root, for_documents_dir  # noqa: E402
 
 
 def stats_root() -> Path:
-    d = analysis_asymmetric_root() / "_stats"
+    d = analysis_asymmetric_root() / "Statistics"
     d.mkdir(parents=True, exist_ok=True)
     return d
 
@@ -40,10 +40,21 @@ def stats_reports_dir() -> Path:
     return d
 
 
-def manuscript_figures_dir() -> Path:
-    d = analysis_asymmetric_root() / "_figures" / "RiCTO_manuscript"
+def ricto_figures_dir() -> Path:
+    """RiCTO QC figures (Fig-*, Bland–Altman, opt-step trials)."""
+    d = figures_root() / "RiCTO"
     d.mkdir(parents=True, exist_ok=True)
     return d
+
+
+def manuscript_figures_dir() -> Path:
+    """Alias for ``ricto_figures_dir`` (legacy import name)."""
+    return ricto_figures_dir()
+
+
+def documents_figures_dir() -> Path:
+    """``Figures/for_documents`` — shortcuts / composites only."""
+    return for_documents_dir()
 
 
 def ricto_summary_xlsx(sub_label: str) -> Path:

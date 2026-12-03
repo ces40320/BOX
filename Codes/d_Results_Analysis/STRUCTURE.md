@@ -14,7 +14,7 @@ Analysis/Asymmetric/
   L5S1/{app}/_metrics/{resample_scale|RMSE}_SUB{n}.csv
   Residual/{app}/{Fx|Fy|Fz}/SUB{n}_{AB|BC|CA}.csv
   Residual/{app}/_metrics/{resample_scale|Hicks}_SUB{n}.csv
-  _figures/{EHF|L5S1|Residual}/
+  Figures/{EHF|L5S1|Residual}/
     SUB{n}/                         # subject pooled (all conds)
       SUB{n}_{stem}.png
       {kg_bpm}/                     # per-condition
@@ -23,11 +23,16 @@ Analysis/Asymmetric/
       SUBALL_roster.xlsx            # as_of, subjects, n_samples per cond
       SUBALL_{stem}.png
       {kg_bpm}/SUBALL_{kg_bpm}_{stem}.png
+  Figures/RiCTO/                    # RiCTO QC (Fig-*, Bland–Altman, opt steps)
+    SUB{n}/ | SUBALL/ | {SUB}_{cond}_{seg}/
+  Figures/for_documents/            # shortcuts (.lnk) + composites only
+  Statistics/{long|models|reports}/
+  _diagnosis/{pipeline_state|chest_wrap}/
 ```
 
 Apps: `MeasuredEHF`, `HeavyHand`, `preRiCTO`, `postRiCTO`.
 
-`SUBALL` eligibility: `OpenSim_Process/_Main_/Asymmetric/pipeline_progress.xlsx`
+`SUBALL` eligibility: `Analysis/Asymmetric/_diagnosis/pipeline_state/pipeline_progress.xlsx`
 Summary `all_done` (all 4 apps complete, no trouble) **and** on-disk analysis
 CSVs for every app. Refresh progress with
 `python Codes/c_Run_Tools/UPDATE_pipeline_progress.py`.
@@ -60,9 +65,25 @@ Rebuild figures only: `python run_all_analysis.py --suball-only`.
 - RMSE + resample_scale (+ Hicks for Residual) under `{app}/_metrics/`.
 - Figures: generate with CSV when `--plot`; disable with `--no-plot`. Arial; apps on one axes; MeasuredEHF black dashed, HeavyHand red, preRiCTO orange, postRiCTO blue.
 - Hicks net force = FP1+FP2+hand3+hand4 from MeasuredEHF ExtLoad.
-- Run: `python run_all_analysis.py --namecode 260526_PJH [--plot]`
 
-## RiCTO (under Asymmetric)
+## Run order (full refresh)
+
+```bash
+# 1) Per subject (SUB1–8): domain CSV + domain Figures + RiCTO xlsx
+cd Codes/d_Results_Analysis
+python run_all_analysis.py --namecode <NC> --plot --skip-stats
+
+# 2) Optional exemplar RiCTO opt-step QC
+python plot_ricto_opt_steps.py --sub SUB7 --condition 15kg_10bpm --seg 10AB
+
+# 3) After all subjects: Statistics + Figures/RiCTO Fig-* / Bland–Altman
+cd ../e_statistics
+python run_statistics.py --suball --mode all
+```
+
+Use `--skip-stats` on step 1 so partial `stats_lmm` does not race the full `e_statistics` pass.
+
+## RiCTO (data under Asymmetric)
 
 ```text
 Analysis/Asymmetric/RiCTO/
@@ -82,8 +103,8 @@ LMM / 추론 통계는 **`Codes/e_statistics/`** 전용.
 - `e_statistics/implementation/` — 코드 구현용 분석·설계 MD
 - `e_statistics/research/` — 사전 연구·문헌 노트
 - 실행 코드: `e_statistics/stats_lmm.py`, `run_statistics.py`
-- Results 보고 계획(플롯·시트·통계 MD·정장 경로):  
+- Results 보고 계획:  
   [`../e_statistics/implementation/RICTO_RESULTS_REPORT_PLAN.md`](../e_statistics/implementation/RICTO_RESULTS_REPORT_PLAN.md)
 - 통계 보고서 템플릿:  
   [`../e_statistics/implementation/STATS_REPORT_TEMPLATE.md`](../e_statistics/implementation/STATS_REPORT_TEMPLATE.md)
-- 산출 루트: `Analysis/Asymmetric/_stats/` (`long/`, `models/`, `reports/`)
+- 산출 루트: `Analysis/Asymmetric/Statistics/` (`long/`, `models/`, `reports/`)

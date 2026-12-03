@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
-"""Poster figures: step-by-step RiCTO residual-fit optimization.
+"""RiCTO QC figures: step-by-step residual-fit optimization.
 
+Writes under ``Figures/RiCTO/{sub}_{condition}_{seg}/``.
 Default trial: SUB7 / 15kg_10bpm / 10AB.
 
 Pedagogy (not residual × w):
@@ -86,7 +87,13 @@ def _save(fig, out_path: Path, dpi: int = POSTER_DPI) -> Path:
 
 
 def poster_out_dir(sub: str, condition: str, seg: str) -> Path:
-    root = analysis_asymmetric_root() / "_figures" / "RiCTO_poster" / f"{sub}_{condition}_{seg}"
+    """Trial-level RiCTO QC under ``Figures/RiCTO/{sub}_{cond}_{seg}/``."""
+    root = (
+        analysis_asymmetric_root()
+        / "Figures"
+        / "RiCTO"
+        / f"{sub}_{condition}_{seg}"
+    )
     root.mkdir(parents=True, exist_ok=True)
     return root
 
@@ -782,7 +789,7 @@ def make_opt_progress_gif(
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
-    ap = argparse.ArgumentParser(description="RiCTO poster step figures")
+    ap = argparse.ArgumentParser(description="RiCTO QC opt-step figures")
     ap.add_argument("--sub", default="SUB7")
     ap.add_argument("--condition", default="15kg_10bpm")
     ap.add_argument("--seg", default="10AB")

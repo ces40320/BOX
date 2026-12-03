@@ -20,11 +20,13 @@ Codes/e_statistics/
   stats_timing_error.py     ← Grip/Deposit abs error long table
   stats_bland_altman.py     ← Bland–Altman timing
   stats_rm_anova.py         ← L5S1 peak rmANOVA
-  render_stats_report.py    ← fill `_stats/reports/*.md`
+  render_stats_report.py    ← fill Statistics/reports/*.md
   run_statistics.py         ← CLI
+  make_document_shortcuts.py ← optional Figures/for_documents .lnk helper
 ```
 
-Manuscript figures: `d_Results_Analysis/manuscript_figures.py` → `_figures/RiCTO_manuscript/`.
+RiCTO QC figures: `d_Results_Analysis/manuscript_figures.py` → `Figures/RiCTO/`.  
+Document packaging: `Figures/for_documents/` (shortcuts / composites only).
 
 ## 역할 분담
 
@@ -42,15 +44,30 @@ Analysis/Asymmetric/{EHF,L5S1,...}/_metrics/*.csv
   e_statistics/ (long table 빌드 → LMM / 고정효과 / rmANOVA / Bland–Altman)
         │
         ▼
-  Analysis/Asymmetric/_stats/   ← long/, models/, reports/ (현행 경로)
+  Analysis/Asymmetric/Statistics/   ← long/, models/, reports/
+  Analysis/Asymmetric/Figures/RiCTO/ ← Fig-* / Bland–Altman PNG
+```
+
+## Run order
+
+After all subjects finish `d_Results_Analysis/run_all_analysis.py --plot --skip-stats`:
+
+```bash
+cd Codes/e_statistics
+python run_statistics.py --suball --mode all
+```
+
+Optional document shortcuts:
+
+```bash
+python make_document_shortcuts.py --sub SUB7
 ```
 
 Results 보고(피규어·시트·통계 MD) 전체 맵:  
 [`implementation/RICTO_RESULTS_REPORT_PLAN.md`](implementation/RICTO_RESULTS_REPORT_PLAN.md).  
 보고서 채움 골격: [`implementation/STATS_REPORT_TEMPLATE.md`](implementation/STATS_REPORT_TEMPLATE.md).  
-**폴더/약어 설명(사람이 읽는 가이드):** `Analysis/Asymmetric/_stats/README.md`.  
-**jamovi형 보고서:** `Analysis/Asymmetric/_stats/reports/SUB*_stats_report.md`, `SUBALL_stats_report.md`  
-(`python render_stats_report.py --all-reports`).
+**폴더/약어 설명:** `Analysis/Asymmetric/Statistics/README.md`.  
+**jamovi형 보고서:** `Analysis/Asymmetric/Statistics/reports/SUB*_stats_report.md`, `SUBALL_stats_report.md`.
 
 ## 범위 (기존 합의)
 

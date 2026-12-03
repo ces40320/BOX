@@ -1,5 +1,17 @@
 # -*- coding: utf-8 -*-
-"""Run full Asymmetric analysis stack for one subject (default: 260526_PJH)."""
+"""Run full Asymmetric analysis stack for one subject (default: 260526_PJH).
+
+Full-cohort refresh (SUB1–8)::
+
+    # per subject — domain CSV + Figures/{EHF,L5S1,Residual} + RiCTO xlsx
+    python run_all_analysis.py --namecode <NC> --plot --skip-stats
+
+    # after all subjects — Statistics + Figures/RiCTO Fig-* / Bland–Altman
+    python ../e_statistics/run_statistics.py --suball --mode all
+
+Use ``--skip-stats`` so the partial ``stats_lmm`` call here does not race the
+full ``e_statistics`` pass. See STRUCTURE.md.
+"""
 
 from __future__ import annotations
 

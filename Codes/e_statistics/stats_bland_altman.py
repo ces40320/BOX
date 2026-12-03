@@ -5,7 +5,6 @@ from __future__ import annotations
 
 import argparse
 import re
-import shutil
 import sys
 from pathlib import Path
 from typing import Optional, Sequence
@@ -21,7 +20,7 @@ for _p in (str(_CODES), str(_RESULTS), str(_HERE)):
         sys.path.insert(0, _p)
 
 from analysis_utils import result_paths  # noqa: E402
-from stats_io import manuscript_figures_dir, stats_long_dir, stats_models_dir  # noqa: E402
+from stats_io import ricto_figures_dir, stats_long_dir, stats_models_dir  # noqa: E402
 from stats_timing_error import process_subject as build_timing  # noqa: E402
 
 # Stable order / colors for kg×bpm conditions (legend + scatter).
@@ -568,7 +567,7 @@ def process_subject(namecode: str, *, dpi: int = 300) -> dict:
     rows = []
     fig_paths = []
     model_dir = stats_models_dir()
-    fig_dir = manuscript_figures_dir() / rp.sub_label
+    fig_dir = ricto_figures_dir() / rp.sub_label
     fig_dir.mkdir(parents=True, exist_ok=True)
 
     contrasts = [
@@ -598,7 +597,6 @@ def process_subject(namecode: str, *, dpi: int = 300) -> dict:
         )
         tag = f"BlandAltman_{method}_{event}_{rp.sub_label}"
         png_ms = fig_dir / f"{tag}.png"
-        png_model = model_dir / f"{tag}.png"
         written = plot_bland_altman(
             mean_t,
             diff,
@@ -608,8 +606,7 @@ def process_subject(namecode: str, *, dpi: int = 300) -> dict:
             dpi=dpi,
         )
         if written is not None:
-            shutil.copy2(written, png_model)
-            fig_paths.extend([str(png_ms), str(png_model)])
+            fig_paths.append(str(png_ms))
 
     # Combined BoxMarker (red ○) + RiCTO (blue △) vs GT; per-method bias/LoA on fig
     for event, r_m, b_m, gcol, r_e, b_e in (
@@ -639,7 +636,6 @@ def process_subject(namecode: str, *, dpi: int = 300) -> dict:
         cond_b = sub_b["condition"].astype(str).to_numpy()
         tag = f"BlandAltman_Combined_{event}_{rp.sub_label}"
         png_ms = fig_dir / f"{tag}.png"
-        png_model = model_dir / f"{tag}.png"
         written = plot_bland_altman_combined(
             mean_box=mean_b,
             diff_box=diff_b,
@@ -652,8 +648,7 @@ def process_subject(namecode: str, *, dpi: int = 300) -> dict:
             dpi=dpi,
         )
         if written is not None:
-            shutil.copy2(written, png_model)
-            fig_paths.extend([str(png_ms), str(png_model)])
+            fig_paths.append(str(png_ms))
 
     out_csv = model_dir / f"BlandAltman_timing_{rp.sub_label}.csv"
     pd.DataFrame(rows).to_csv(out_csv, index=False)

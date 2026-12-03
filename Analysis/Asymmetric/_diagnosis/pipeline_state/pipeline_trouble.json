@@ -1532,16 +1532,6 @@
   {
     "namecode": "260526_PJH",
     "condition": "7kg_16bpm",
-    "segment": "6BC",
-    "section": "BC",
-    "app": "(shared)",
-    "tool": "worker",
-    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
-    "ts": "2026-09-12 02:22:56"
-  },
-  {
-    "namecode": "260526_PJH",
-    "condition": "7kg_16bpm",
     "segment": "6CA",
     "section": "CA",
     "app": "(shared)",
@@ -1672,16 +1662,6 @@
   {
     "namecode": "260526_PJH",
     "condition": "15kg_16bpm",
-    "segment": "1AB",
-    "section": "AB",
-    "app": "(shared)",
-    "tool": "worker",
-    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
-    "ts": "2026-09-12 02:22:56"
-  },
-  {
-    "namecode": "260526_PJH",
-    "condition": "15kg_16bpm",
     "segment": "1BC",
     "section": "BC",
     "app": "(shared)",
@@ -1744,16 +1724,6 @@
     "condition": "15kg_16bpm",
     "segment": "3BC",
     "section": "BC",
-    "app": "(shared)",
-    "tool": "worker",
-    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
-    "ts": "2026-09-12 02:22:56"
-  },
-  {
-    "namecode": "260526_PJH",
-    "condition": "15kg_16bpm",
-    "segment": "3CA",
-    "section": "CA",
     "app": "(shared)",
     "tool": "worker",
     "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
@@ -2316,6 +2286,16 @@
     "section": "Up",
     "app": "(shared)",
     "tool": "ik",
+    "error": "FileNotFoundError: Required osim missing: c:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Symmetric\\SUB1\\Model_osim\\SUB1_Scaled.osim\n  app=MeasuredEHF, stage=ik, cond=7kg_10bpm_trial2 (truncated/repaired after reboot corruption).",
+    "ts": "2026-09-12 20:20:16"
+  },
+  {
+    "namecode": "240124_PJH",
+    "condition": "7kg_10bpm_trial2",
+    "segment": "7U",
+    "section": "Up",
+    "app": "(shared)",
+    "tool": "ik",
     "error": "FileNotFoundError: Required osim missing: c:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Symmetric\\SUB1\\Model_osim\\SUB1_Scaled.osim\n  app=MeasuredEHF, stage=ik, cond=7kg_10bpm_trial2 (w_kg=7).\n  Run Codes/b_Build_Model/b_Main.ipynb first to generate model variants (rename → HeavyHand → WeldBox/SplitBox).",
     "ts": "2026-09-12 20:20:16"
   },
@@ -2456,7 +2436,17 @@
     "section": "Up",
     "app": "(shared)",
     "tool": "ik",
-    "error": "FileNotFoundError: Required osim missing: c:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Symmetric\\SUB1\\Model_osim\\SUB1_Scaled.osim\n  app=MeasuredEHF, stage=ik, cond=15kg_10bpm_trial1 (w_kg=15).\n  Run Codes/b_Build_Model/b_Main.ipynb first to generate model variants (rename → HeavyHand → WeldBox/SplitBox).",
+    "error": "FileNotFoundError: Required osim missing: c:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Symmetric\\SUB1\\Model_osim\\SUB1_Scaled.osim\n  app=MeasuredEHF, stage=ik, cond=15kg_10bpm_trial1 (truncated/repaired after reboot corruption).",
+    "ts": "2026-09-12 20:20:16"
+  },
+  {
+    "namecode": "240124_PJH",
+    "condition": "15kg_10bpm_trial1",
+    "segment": "2D",
+    "section": "Down",
+    "app": "(shared)",
+    "tool": "ik",
+    "error": "FileNotFoundError: Required osim missing: c:\\Users\\ok\\Documents\\GitHub\\BOX\\OpenSim_Process\\_Main_\\Symmetric\\SUB1\\Model_osim\\SUB1_Scaled.osim\n  app=MeasuredEHF, stage=ik, cond=15kg_10bpm_trial1 (truncated/repaired after reboot corruption).",
     "ts": "2026-09-12 20:20:16"
   },
   {
@@ -3710,33 +3700,183 @@
     "ts": "2026-09-12 20:20:17"
   },
   {
-    "namecode": "260519_KMJ",
-    "condition": "10kg_16bpm",
-    "segment": "9CA",
-    "section": "CA",
-    "app": "HeavyHand",
-    "tool": "so",
-    "error": "edge-retry: RuntimeError: AnalyzeTool subprocess killed after 300s log stall (opensim.log unchanged; tool=so; suspected frozen optimization).\n  freeze_sim_time_s: 1.43\n  Manifest preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_24_h8e59\\opensim_jobs_clptimqi.json\n  opensim.log preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_24_h8e59\\opensim.log",
-    "ts": "2026-09-14 11:31:22"
+    "namecode": "260526_PJH",
+    "condition": "7kg_16bpm",
+    "segment": "6BC",
+    "section": "BC",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
   },
   {
-    "namecode": "260519_KMJ",
-    "condition": "10kg_16bpm",
-    "segment": "9CA",
-    "section": "CA",
-    "app": "postRiCTO",
-    "tool": "so",
-    "error": "edge-retry: RuntimeError: AnalyzeTool subprocess killed after 300s log stall (opensim.log unchanged; tool=so; suspected frozen optimization).\n  freeze_sim_time_s: 1.43\n  Manifest preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_5q32ggmg\\opensim_jobs_88hi98ju.json\n  opensim.log preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_5q32ggmg\\opensim.log",
-    "ts": "2026-09-14 11:31:22"
+    "namecode": "260306_KTY",
+    "condition": "15kg_10bpm",
+    "segment": "2BC",
+    "section": "BC",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
   },
   {
-    "namecode": "260519_KMJ",
-    "condition": "10kg_16bpm",
-    "segment": "9CA",
+    "namecode": "260306_KTY",
+    "condition": "15kg_10bpm",
+    "segment": "2CA",
     "section": "CA",
-    "app": "preRiCTO",
-    "tool": "so",
-    "error": "edge-retry: RuntimeError: AnalyzeTool subprocess killed after 300s log stall (opensim.log unchanged; tool=so; suspected frozen optimization).\n  freeze_sim_time_s: 1.43\n  Manifest preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_kvya_jp5\\opensim_jobs_05nrk_qq.json\n  opensim.log preserved at: C:\\Users\\ok\\AppData\\Local\\Temp\\opensim_run_kvya_jp5\\opensim.log",
-    "ts": "2026-09-14 11:31:22"
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
+  },
+  {
+    "namecode": "260306_KTY",
+    "condition": "15kg_10bpm",
+    "segment": "3AB",
+    "section": "AB",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
+  },
+  {
+    "namecode": "260306_KTY",
+    "condition": "15kg_10bpm",
+    "segment": "3BC",
+    "section": "BC",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
+  },
+  {
+    "namecode": "260306_KTY",
+    "condition": "15kg_10bpm",
+    "segment": "3CA",
+    "section": "CA",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
+  },
+  {
+    "namecode": "260306_KTY",
+    "condition": "15kg_10bpm",
+    "segment": "4AB",
+    "section": "AB",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
+  },
+  {
+    "namecode": "260306_KTY",
+    "condition": "15kg_10bpm",
+    "segment": "4BC",
+    "section": "BC",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
+  },
+  {
+    "namecode": "260306_KTY",
+    "condition": "15kg_10bpm",
+    "segment": "5AB",
+    "section": "AB",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
+  },
+  {
+    "namecode": "260306_KTY",
+    "condition": "15kg_10bpm",
+    "segment": "6AB",
+    "section": "AB",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
+  },
+  {
+    "namecode": "260306_KTY",
+    "condition": "15kg_10bpm",
+    "segment": "6BC",
+    "section": "BC",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
+  },
+  {
+    "namecode": "260306_KTY",
+    "condition": "15kg_10bpm",
+    "segment": "6CA",
+    "section": "CA",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
+  },
+  {
+    "namecode": "260306_KTY",
+    "condition": "15kg_10bpm",
+    "segment": "7AB",
+    "section": "AB",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
+  },
+  {
+    "namecode": "260306_KTY",
+    "condition": "15kg_10bpm",
+    "segment": "7BC",
+    "section": "BC",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
+  },
+  {
+    "namecode": "260306_KTY",
+    "condition": "15kg_10bpm",
+    "segment": "7CA",
+    "section": "CA",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
+  },
+  {
+    "namecode": "260526_PJH",
+    "condition": "15kg_16bpm",
+    "segment": "3BC",
+    "section": "BC",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
+  },
+  {
+    "namecode": "260526_PJH",
+    "condition": "15kg_16bpm",
+    "segment": "3CA",
+    "section": "CA",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
+  },
+  {
+    "namecode": "260306_KTY",
+    "condition": "15kg_10bpm",
+    "segment": "9AB",
+    "section": "AB",
+    "app": "(shared)",
+    "tool": "worker",
+    "error": "BrokenProcessPool: A process in the process pool was terminated abruptly while the future was running or pending.",
+    "ts": "2026-12-02 02:30:04"
   }
 ]

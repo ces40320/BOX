@@ -2,7 +2,7 @@
 """Linear mixed model toolkit for BOX Asymmetric analyses.
 
 Tracks A/B (see implementation/ and research/).
-Outputs under Analysis/Asymmetric/_stats/ (long/ + models/).
+Outputs under Analysis/Asymmetric/Statistics/ (long/ + models/).
 """
 
 from __future__ import annotations
@@ -467,7 +467,7 @@ def fit_lmm_ehf_rmse(long_df: pd.DataFrame, *, min_subjects: int = 2) -> dict:
 def process_subject(namecode: str) -> dict:
     long_df = build_long_ehf_rmse(namecode)
     rp = result_paths(namecode)
-    long_path = stats_long_dir() / f"lmm_long_template_EHF_RMSE_{rp.sub_label}.csv"
+    long_path = stats_long_dir() / f"lmm_long_EHF_RMSE_{rp.sub_label}.csv"
     long_df.to_csv(long_path, index=False)
     desc = descriptives_sub7(long_df)
     desc_path = stats_long_dir() / f"{rp.sub_label}_rmse_by_factor.csv"

@@ -58,7 +58,7 @@ Codes/SUB_Info.py                               → height, body_mass, sex, age
 OpenSim …/pipeline_progress.xlsx                → SUBALL roster
 ```
 
-기존 통계 산출 (현행): `Analysis/Asymmetric/_stats/lmm_long_template_EHF_RMSE_SUB*.csv`, `SUB*_OLS_*.txt`.
+기존 통계 산출 (현행): `Analysis/Asymmetric/Statistics/long/lmm_long_EHF_RMSE_SUB*.csv`, `Statistics/models/SUB*_OLS_*.txt`.
 
 **참고 전용 (Dropbox Symmetric)**
 
@@ -111,22 +111,21 @@ Tempo별 편차가 크면 Fig-RiCTO-2 / EHF를 `kg_bpm` facet 또는 SUBALL per-
 
 ```text
 Analysis/Asymmetric/
-  _figures/{EHF|L5S1|Residual}/     # 파이프라인 자동 (재생성 가능)
-  _figures/RiCTO_manuscript/        # 논문·보고 확정본 (수동/플래그 복사)
-    README.md                       # figure id → script → data path
-    Fig-RiCTO-1.png
-    …
+  Figures/{EHF|L5S1|Residual}/      # domain QC mean±std (재생성 가능)
+  Figures/RiCTO/                    # RiCTO QC (Fig-*, Bland–Altman, opt steps)
+  Figures/for_documents/            # .lnk shortcuts + composites only
   RiCTO/Summary/                    # xlsx SSOT (upsert)
-  _stats/
+  Statistics/
     long/                           # long tables
-    models/                         # OLS / rmANOVA / LMM / Bland–Altman
+    models/                         # OLS / rmANOVA / LMM / Bland–Altman CSV/txt
     reports/                        # filled STATS_REPORT_TEMPLATE instances
 ```
 
 규칙:
 
-- `_figures/{domain}/` = 재생성 가능.
-- `RiCTO_manuscript/` = 버전 고정; 복사 시에만 갱신.
+- `Figures/{domain}/` = domain QC, 재생성 가능.
+- `Figures/RiCTO/` = RiCTO QC (Fig-* 포함), 재생성 가능.
+- `Figures/for_documents/` = 문서용 바로가기·합성만 (기본 배치가 쓰지 않음).
 - 시트 SSOT = xlsx; MD는 요약·해석만.
 
 ---
@@ -135,11 +134,11 @@ Analysis/Asymmetric/
 
 | 분석 | 대상 | 구현 (예정) | 저장 |
 |------|------|-------------|------|
-| RMSE / Q1–Q4 | EHF·L5S1 vs MeasuredEHF | 기존 `d_Results_Analysis` | `{app}/_metrics/`, `_stats/long/` |
-| 절대 오차 (Grip/Deposit) | 마커·RiCTO vs GT 5 N 창 | `stats_timing_error.py` | `_stats/long/timing_abserr_*.csv` |
-| Bland–Altman | 타이밍 오차 또는 피크 (방법×GT) | `stats_bland_altman.py` | `_stats/models/` + PNG |
-| one-way rmANOVA | L5S1 initial/final peak mag·time; within=app | `pingouin.rm_anova` (+ GG) | `_stats/models/rmANOVA_*.csv` + report MD |
-| LMM | RMSE (타이밍 오차 확장 가능) | `statsmodels` MixedLM | `_stats/models/LMM_*.csv` |
+| RMSE / Q1–Q4 | EHF·L5S1 vs MeasuredEHF | 기존 `d_Results_Analysis` | `{app}/_metrics/`, `Statistics/long/` |
+| 절대 오차 (Grip/Deposit) | 마커·RiCTO vs GT 5 N 창 | `stats_timing_error.py` | `Statistics/long/timing_abserr_*.csv` |
+| Bland–Altman | 타이밍 오차 또는 피크 (방법×GT) | `stats_bland_altman.py` | `Statistics/models/` CSV + `Figures/RiCTO/` PNG |
+| one-way rmANOVA | L5S1 initial/final peak mag·time; within=app | `pingouin.rm_anova` (+ GG) | `Statistics/models/rmANOVA_*.csv` + report MD |
+| LMM | RMSE (타이밍 오차 확장 가능) | `statsmodels` MixedLM | `Statistics/models/LMM_*.csv` |
 
 ### 5.1 LMM
 
@@ -198,7 +197,7 @@ python Codes/e_statistics/run_statistics.py --mode lmm --suball
 ## 7. 통계 보고서 인스턴스
 
 템플릿: [`STATS_REPORT_TEMPLATE.md`](STATS_REPORT_TEMPLATE.md).  
-채움 결과: `Analysis/Asymmetric/_stats/reports/SUB{n}_stats_report.md`  
+채움 결과: `Analysis/Asymmetric/Statistics/reports/SUB{n}_stats_report.md`  
 및 `SUBALL_stats_report.md` (LMM·집단 기술통계).
 
 섹션 순서: Meta → Methods → Descriptives → Agreement → Inferential → Figures → QC.
@@ -209,4 +208,4 @@ python Codes/e_statistics/run_statistics.py --mode lmm --suball
 
 - PDF 손글씨 스케치의 축 단위·facet는 STRUCTURE·본 MD로 보강.
 - Dropbox Prism은 pptx 중심; 픽셀 레퍼런스는 Official pptx.
-- 현재 `_stats/` vs README의 `Stats/` 표기: **실제 경로는 `_stats/`** (본 계획·코드 `stats_lmm._stats_dir`와 일치).
+- 실제 통계 산출 경로: **`Statistics/`** (`stats_io.stats_root`).

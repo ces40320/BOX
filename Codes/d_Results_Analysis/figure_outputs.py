@@ -4,7 +4,7 @@
 Layout
 ------
 ```
-Analysis/Asymmetric/_figures/{domain}/
+Analysis/Asymmetric/Figures/{domain}/
   SUB{n}/
     SUB{n}_{stem}.png                 # all conditions pooled
     {cond}/
@@ -252,7 +252,7 @@ def write_subject_figures_from_rows(
     title_prefix: str,
     ylabel_fn,
 ) -> int:
-    """Write pooled + per-condition mean±std PNGs under ``_figures/{domain}/SUB#``.
+    """Write pooled + per-condition mean±std PNGs under ``Figures/{domain}/SUB#``.
 
     ``series_rows`` nesting:
       - with hands: [app][axis][hand][section] → list[row]
@@ -389,7 +389,7 @@ def rebuild_suball_figures(
     ylabel_fn,
     progress_xlsx: Optional[Path] = None,
 ) -> dict:
-    """Mean±std across eligible subjects → ``_figures/{domain}/SUBALL``."""
+    """Mean±std across eligible subjects → ``Figures/{domain}/SUBALL``."""
     eligible = load_pipeline_eligible_subjects(progress_xlsx)
     eligible = filter_eligible_with_analysis(
         domain, eligible, axes=axes, hands=hands
