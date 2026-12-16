@@ -666,6 +666,15 @@ def hicks_from_net(net: np.ndarray) -> dict:
     }
 
 
+TIME_PCT_TICKS = (0, 25, 50, 75, 100)
+
+
+def apply_time_pct_xticks(ax) -> None:
+    """Force Time (%) major ticks to 0–25–50–75–100."""
+    ax.set_xlim(0, 100)
+    ax.set_xticks(list(TIME_PCT_TICKS))
+
+
 def mean_std_plot(
     series_by_app: Dict[str, np.ndarray],
     *,
@@ -702,6 +711,7 @@ def mean_std_plot(
     ax.set_ylabel(ylabel, fontname="Arial", fontsize=14)
     ax.set_title(title, fontname="Arial", fontsize=14)
     ax.legend(frameon=False, prop={"family": "Arial", "size": 11})
+    apply_time_pct_xticks(ax)
     for spine in ("top", "right"):
         ax.spines[spine].set_visible(False)
     ax.tick_params(direction="in")

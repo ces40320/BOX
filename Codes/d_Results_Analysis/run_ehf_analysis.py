@@ -249,14 +249,14 @@ def process_subject(
             sections=SECTIONS,
             hands=("L", "R"),
             title_prefix="EHF",
-            ylabel_fn=lambda ax: f"{ax} force (N)",
+            ylabel_fn=lambda ax: f"EHF {ax} (N/kg)",
         )
         suball = rebuild_suball_figures(
             "EHF",
             axes=EHF_AXES,
             hands=("L", "R"),
             title_prefix="EHF",
-            ylabel_fn=lambda ax: f"{ax} force (N)",
+            ylabel_fn=lambda ax: f"EHF {ax} (N/kg)",
         )
         print(f"[figures] EHF subject={n_fig}  SUBALL={suball}")
 
