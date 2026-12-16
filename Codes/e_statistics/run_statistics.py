@@ -46,6 +46,22 @@ def _run_subject(namecode: str, mode: str) -> dict:
     return out
 
 
+def _run_q12(mode: str, roster: str) -> None:
+    """LMM_Q2_PLAN pipeline: inputs -> (Q1 rmANOVA | Q2 LMM/TOST/bias/sensitivity) -> report md."""
+    import subprocess
+
+    def py(script: str, *extra: str) -> None:
+        subprocess.run([sys.executable, str(_HERE / script), "--roster", roster, *extra], check=True)
+
+    py("build_q2_long.py")
+    if mode == "q1":
+        py("stats_q1_rmanova.py")
+    else:
+        py("compute_delta_rmsd.py")
+        py("run_q2_models.py")
+    py("render_q12_reports.py", "--which", mode)
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--namecode", default=None)
@@ -61,6 +77,8 @@ def main() -> None:
             "figures",
             "report",
             "all",
+            "q1",
+            "q2",
         ),
         default="all",
     )
@@ -74,7 +92,12 @@ def main() -> None:
         default=None,
         help="Comma-separated namecodes (overrides --suball list)",
     )
+    ap.add_argument("--roster", default="n7", help="Q1/Q2 roster (LMM_Q2_PLAN D5)")
     args = ap.parse_args()
+
+    if args.mode in ("q1", "q2"):
+        _run_q12(args.mode, args.roster)
+        return
 
     namecodes: list[str] = []
     if args.subjects:
