@@ -359,12 +359,60 @@ def render_subject_report(namecode: str) -> Path:
 
     # Figures
     fig_dir = ricto_figures_dir() / sub
+    from analysis_utils import figures_dir as _figures_dir
+
+    _ehf_stem = {
+        "Fig-EHF-1": "Resultant_L_AB",
+        "Fig-EHF-2": "AP_L_AB",
+        "Fig-EHF-3": "ML_L_AB",
+        "Fig-EHF-4": "Vertical_L_AB",
+    }
+    _l5s1_rel = {
+        "Fig-L5S1-1": f"{sub}_Force_Resultant_AB.png",
+        "Fig-L5S1-2": f"{sub}_Force_Resultant_peaks.png",
+    }
+    ehf_dir = _figures_dir("EHF") / sub
+    l5s1_dir = _figures_dir("L5S1") / sub
     lines += ["## 6. Figures", ""]
     lines.append("| ID | Path |")
     lines.append("|----|------|")
+    # Fig-RiCTO-1: per kg_bpm representative (trial 1AB/BC/CA, else 2…)
+    try:
+        from manuscript_figures import (
+            _index_ricto_timeseries,
+            pick_ricto1_trial_for_cond,
+        )
+        from stats_io import namecode_for_sub_label as _nc_for_sub
+
+        _nc = _nc_for_sub(sub)
+        _idx = _index_ricto_timeseries(sub) if _nc else {}
+        for _cond in sorted({c for (c, _) in _idx}):
+            _trial = pick_ricto1_trial_for_cond(_nc, _cond, index=_idx) if _nc else None
+            if _trial is None:
+                lines.append(
+                    f"| Fig-RiCTO-1_{_cond} | `Figures/RiCTO/{sub}/{_cond}/…` (missing) |"
+                )
+                continue
+            p = fig_dir / _cond / f"Fig-RiCTO-1_{_trial}.png"
+            rel = f"Figures/RiCTO/{sub}/{_cond}/Fig-RiCTO-1_{_trial}.png"
+            status = "ok" if p.is_file() else "missing"
+            lines.append(f"| Fig-RiCTO-1_{_cond} | `{rel}` ({status}) |")
+    except Exception:
+        p = fig_dir / "Fig-RiCTO-1.png"
+        rel = f"Figures/RiCTO/{sub}/Fig-RiCTO-1.png"
+        status = "ok" if p.is_file() else "missing"
+        lines.append(f"| Fig-RiCTO-1 | `{rel}` ({status}) |")
+
+    for fig_id, fname in (
+        ("Fig-RiCTO-2_timing_abserr_pooled", "Fig-RiCTO-2_timing_abserr_pooled.png"),
+        ("Fig-RiCTO-2_timing_abserr_AB_BC_CA", "Fig-RiCTO-2_timing_abserr_AB_BC_CA.png"),
+    ):
+        p = fig_dir / fname
+        rel = f"Figures/RiCTO/{sub}/{fname}"
+        status = "ok" if p.is_file() else "missing"
+        lines.append(f"| {fig_id} | `{rel}` ({status}) |")
+
     for fig_id in (
-        "Fig-RiCTO-1",
-        "Fig-RiCTO-2",
         "Fig-EHF-1",
         "Fig-EHF-2",
         "Fig-EHF-3",
@@ -372,8 +420,15 @@ def render_subject_report(namecode: str) -> Path:
         "Fig-L5S1-1",
         "Fig-L5S1-2",
     ):
-        p = fig_dir / f"{fig_id}.png"
-        rel = f"Figures/RiCTO/{sub}/{fig_id}.png"
+        if fig_id in _ehf_stem:
+            p = ehf_dir / f"{sub}_{_ehf_stem[fig_id]}.png"
+            rel = f"Figures/EHF/{sub}/{sub}_{_ehf_stem[fig_id]}.png"
+        elif fig_id in _l5s1_rel:
+            p = l5s1_dir / _l5s1_rel[fig_id]
+            rel = f"Figures/L5S1/{sub}/{_l5s1_rel[fig_id]}"
+        else:
+            p = fig_dir / f"{fig_id}.png"
+            rel = f"Figures/RiCTO/{sub}/{fig_id}.png"
         status = "ok" if p.is_file() else "missing"
         lines.append(f"| {fig_id} | `{rel}` ({status}) |")
     lines.append("")

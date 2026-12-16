@@ -192,6 +192,59 @@ def _read_existing_by_segment(xlsx: Path) -> pd.DataFrame:
     return df[BY_SEGMENT_COLS].copy()
 
 
+def _import_validation_all_summary(rp) -> pd.DataFrame:
+    """Rebuild by_segment rows from ``RiCTO/_validation/all_summary.csv``.
+
+    TimeSeries CSVs alone do not carry θ / solver metadata; the validation
+    long table does (written when optimization was validated). Use this when
+    ``Summary/SUB*_RiCTO_report.xlsx`` is missing but optimization already ran.
+    """
+    path = _ricto_root(rp.protocol) / "_validation" / "all_summary.csv"
+    if not path.is_file():
+        return pd.DataFrame(columns=BY_SEGMENT_COLS)
+    df = pd.read_csv(path)
+    if df.empty or "sub" not in df.columns:
+        return pd.DataFrame(columns=BY_SEGMENT_COLS)
+    sub = str(rp.sub_label)
+    hit = df[df["sub"].astype(str) == sub].copy()
+    if hit.empty:
+        return pd.DataFrame(columns=BY_SEGMENT_COLS)
+
+    rows = []
+    for _, r in hit.iterrows():
+        cond = str(r.get("condition", "") or "")
+        seg = str(r.get("seg", "") or "")
+        if not cond or not seg:
+            continue
+        try:
+            mass, tempo = parse_condition(cond)
+        except Exception:
+            mass = r.get("box_mass_kg", np.nan)
+            tempo = -1
+        rows.append(
+            {
+                "condition": cond,
+                "mass_kg": mass,
+                "tempo_bpm": tempo,
+                "seg": seg,
+                "t1": r.get("t1"),
+                "d1": r.get("d1"),
+                "t2": r.get("t2"),
+                "d2": r.get("d2"),
+                "B": r.get("B", np.nan),
+                "solver": r.get("solver"),
+                "success": r.get("success"),
+                "cost": r.get("cost"),
+                "nfev": r.get("nfev", np.nan),
+                "residual_source": r.get("residual_source"),
+                "qc_warning": r.get("qc_warning", ""),
+            }
+        )
+    if not rows:
+        return pd.DataFrame(columns=BY_SEGMENT_COLS)
+    return pd.DataFrame(rows)
+
+
 def _import_legacy_results_csvs(rp) -> pd.DataFrame:
     """One-shot import from deprecated Results/ or old Asymmetric tree."""
     rows = []
@@ -253,6 +306,63 @@ def _import_legacy_results_csvs(rp) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def _fill_missing_marker_from_motive(out: pd.DataFrame, *, namecode: str) -> pd.DataFrame:
+    """Fill empty marker_* columns via ``marker_window_for_seg`` (Motive peaks)."""
+    if out is None or out.empty:
+        return out
+    need_cols = (
+        "marker_onset",
+        "marker_offset",
+        "marker_ok",
+        "err_marker_onset_s",
+        "err_marker_offset_s",
+        "overlap_gt_marker_s",
+    )
+    for c in need_cols:
+        if c not in out.columns:
+            out[c] = np.nan
+
+    missing = out["marker_onset"].isna() | out["marker_offset"].isna()
+    if not missing.any():
+        return out
+
+    try:
+        from export_ehf_marker_rect_heavyhand import marker_window_for_seg
+    except Exception:
+        return out
+
+    for i in out.index[missing]:
+        cond = str(out.at[i, "condition"])
+        seg = str(out.at[i, "seg"])
+        try:
+            win = marker_window_for_seg(namecode, cond, seg)
+        except Exception:
+            win = None
+        if win is None:
+            out.at[i, "marker_ok"] = False
+            continue
+        m_on, m_off = float(win[0]), float(win[1])
+        out.at[i, "marker_onset"] = m_on
+        out.at[i, "marker_offset"] = m_off
+        out.at[i, "marker_ok"] = True
+        gt_on = out.at[i, "gt_onset"] if "gt_onset" in out.columns else np.nan
+        gt_off = out.at[i, "gt_offset"] if "gt_offset" in out.columns else np.nan
+        try:
+            gt_on_f = float(gt_on)
+            gt_off_f = float(gt_off)
+        except (TypeError, ValueError):
+            gt_on_f = float("nan")
+            gt_off_f = float("nan")
+        if np.isfinite(gt_on_f):
+            out.at[i, "err_marker_onset_s"] = m_on - gt_on_f
+        if np.isfinite(gt_off_f):
+            out.at[i, "err_marker_offset_s"] = m_off - gt_off_f
+        if np.isfinite(gt_on_f) and np.isfinite(gt_off_f):
+            overlap = max(0.0, min(gt_off_f, m_off) - max(gt_on_f, m_on))
+            out.at[i, "overlap_gt_marker_s"] = overlap
+    return out
+
+
 def _enrich_segment_df(
     df: pd.DataFrame,
     *,
@@ -305,6 +415,10 @@ def _enrich_segment_df(
         gt["seg"] = gt["seg"].astype(str)
         gt = gt.drop_duplicates(subset=["condition", "seg"], keep="first")
         out = out.merge(gt, on=["condition", "seg"], how="left")
+
+    # Validation tables may lack Box-marker timing (e.g. SUB2/SUB8 in
+    # all_summary_fy5). Fill from live Motive peak-pair assignment when missing.
+    out = _fill_missing_marker_from_motive(out, namecode=namecode)
 
     if "qc_warning" not in out.columns:
         out["qc_warning"] = ""
@@ -527,16 +641,24 @@ def build_subject_report(
     *,
     timing_err_qc_s: float = TIMING_ERR_QC_S,
 ) -> Path:
-    """Rebuild Summary xlsx from existing by_segment (+ optional legacy Results import)."""
+    """Rebuild Summary xlsx from by_segment, validation all_summary, or legacy CSVs.
+
+    Preference: existing Summary ``by_segment`` → ``_validation/all_summary.csv``
+    → deprecated Results/ CSVs. TimeSeries alone is not enough (no θ metadata).
+    """
     rp = result_paths(namecode)
     xlsx = Path(rp.ricto_report_path())
     cur = _read_existing_by_segment(xlsx)
-    legacy = _import_legacy_results_csvs(rp)
-    if not legacy.empty:
-        cur = pd.concat([cur, legacy], ignore_index=True)
+    if cur.empty:
+        cur = _import_validation_all_summary(rp)
+    if cur.empty:
+        legacy = _import_legacy_results_csvs(rp)
+        if not legacy.empty:
+            cur = legacy
     if cur.empty:
         raise FileNotFoundError(
-            f"No RiCTO summary rows for {namecode} (run optimization first)"
+            f"No RiCTO summary rows for {namecode} "
+            f"(need Summary xlsx, _validation/all_summary.csv, or legacy Results/)"
         )
     cur = _drop_error_log_rows(cur, namecode)
     if cur.empty:
