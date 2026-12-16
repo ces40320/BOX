@@ -14,3 +14,6 @@ Analysis/Asymmetric/Statistics/
 Analysis/Asymmetric/EHF/
 Analysis/Asymmetric/L5S1/
 Analysis/Asymmetric/Residual/
+
+# LMM Q2 synthetic test outputs
+Codes/e_statistics/tests/_out/
