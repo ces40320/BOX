@@ -136,7 +136,7 @@ Analysis/Asymmetric/
 |------|------|-------------|------|
 | RMSE / Q1–Q4 | EHF·L5S1 vs MeasuredEHF | 기존 `d_Results_Analysis` | `{app}/_metrics/`, `Statistics/long/` |
 | 절대 오차 (Grip/Deposit) | 마커·RiCTO vs GT 5 N 창 | `stats_timing_error.py` | `Statistics/long/timing_abserr_*.csv` |
-| Bland–Altman | 타이밍 오차 또는 피크 (방법×GT) | `stats_bland_altman.py` | `Statistics/models/` CSV + `Figures/RiCTO/` PNG |
+| Bland–Altman | 타이밍 오차 또는 피크 (방법×GT) | `stats_bland_altman.py` | `Statistics/models/` CSV; PNG는 Combined(Grip/Deposit)만 `Figures/RiCTO/` |
 | one-way rmANOVA | L5S1 initial/final peak mag·time; within=app | `pingouin.rm_anova` (+ GG) | `Statistics/models/rmANOVA_*.csv` + report MD |
 | LMM | RMSE (타이밍 오차 확장 가능) | `statsmodels` MixedLM | `Statistics/models/LMM_*.csv` |
 

@@ -91,7 +91,7 @@ QC: rows with `|err_onset|` or `|err_offset|` > 0.30 s → list under §7.
 
 ### 4.2 Bland–Altman
 
-Source: `Statistics/models/BlandAltman_*.csv` (+ PNG under `Figures/RiCTO/`).
+Source: `Statistics/models/BlandAltman_timing_*.csv` (+ Combined PNG only: `Figures/RiCTO/SUB*/BlandAltman_Combined_{Grip|Deposit}_*.png`).
 
 | Contrast | n | Bias | LoA low | LoA high | Figure |
 |----------|---|------|---------|----------|--------|

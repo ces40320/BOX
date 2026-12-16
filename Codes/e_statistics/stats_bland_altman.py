@@ -570,6 +570,7 @@ def process_subject(namecode: str, *, dpi: int = 300) -> dict:
     fig_dir = ricto_figures_dir() / rp.sub_label
     fig_dir.mkdir(parents=True, exist_ok=True)
 
+    # Table: keep per-method bias/LoA for reports (no separate single-method PNGs).
     contrasts = [
         ("RiCTO", "Grip", "ricto_onset", "gt_onset", "err_onset_s"),
         ("RiCTO", "Deposit", "ricto_offset", "gt_offset", "err_offset_s"),
@@ -581,11 +582,7 @@ def process_subject(namecode: str, *, dpi: int = 300) -> dict:
         sub = bs[cols].dropna(subset=[mcol, gcol, ecol])
         if sub.empty:
             continue
-        method_t = sub[mcol].to_numpy(dtype=float)
-        gt_t = sub[gcol].to_numpy(dtype=float)
         diff = sub[ecol].to_numpy(dtype=float)
-        mean_t = 0.5 * (method_t + gt_t)
-        conds = sub["condition"].astype(str).to_numpy()
         st = bland_altman_stats(diff)
         rows.append(
             {
@@ -595,20 +592,8 @@ def process_subject(namecode: str, *, dpi: int = 300) -> dict:
                 **st,
             }
         )
-        tag = f"BlandAltman_{method}_{event}_{rp.sub_label}"
-        png_ms = fig_dir / f"{tag}.png"
-        written = plot_bland_altman(
-            mean_t,
-            diff,
-            conditions=conds,
-            title=f"{rp.sub_label} {method} vs GT ({event})",
-            out_path=png_ms,
-            dpi=dpi,
-        )
-        if written is not None:
-            fig_paths.append(str(png_ms))
 
-    # Combined BoxMarker (red ○) + RiCTO (blue △) vs GT; per-method bias/LoA on fig
+    # Figures: Combined only (BoxMarker ○ + RiCTO △ vs GT) — not per-method panels.
     for event, r_m, b_m, gcol, r_e, b_e in (
         ("Grip", "ricto_onset", "marker_onset", "gt_onset", "err_onset_s", "err_marker_onset_s"),
         (
