@@ -73,15 +73,21 @@ Rebuild figures only: `python run_all_analysis.py --suball-only`.
 cd Codes/d_Results_Analysis
 python run_all_analysis.py --namecode <NC> --plot --skip-stats
 
+# 1b) Immediately after each subject (do not wait for the whole cohort):
+cd ../e_statistics
+python run_statistics.py --namecode <NC> --mode all   # Statistics + Figures/RiCTO
+python make_document_shortcuts.py --sub SUB<n>        # Figures/for_documents
+
 # 2) Optional exemplar RiCTO opt-step QC
+cd ../d_Results_Analysis
 python plot_ricto_opt_steps.py --sub SUB7 --condition 15kg_10bpm --seg 10AB
 
-# 3) After all subjects: Statistics + Figures/RiCTO Fig-* / Bland–Altman
+# 3) After all subjects: SUBALL LMM / pooled figures refresh
 cd ../e_statistics
 python run_statistics.py --suball --mode all
 ```
 
-Use `--skip-stats` on step 1 so partial `stats_lmm` does not race the full `e_statistics` pass.
+Step 1 uses `--skip-stats` only to avoid the partial `stats_lmm` inside `run_all`; step **1b** is the full per-subject Statistics / RiCTO figures pass and should run as soon as that subject finishes.
 
 ## RiCTO (data under Asymmetric)
 
