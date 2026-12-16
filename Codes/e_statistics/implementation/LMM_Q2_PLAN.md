@@ -177,7 +177,21 @@ $$\text{RMSD}_{c,a} = \sqrt{\frac{1}{101}\sum_{t=0}^{100}\Big(F_{c,a}(t) - \bar 
 ### 5.2 요약 → Δ
 - Δ_DV = 모든 칸의 RMSD **중앙값** (주). 평균, 25/75 percentile, 피험자별 중앙값 분포 함께 보고.
 - `# ASSUMPTION`: 중앙값 사용 (이상치 사이클에 강건). 리뷰 의견에 따라 변경 가능 — **Q2 실행 전에만**.
-- 선행 연구 근거: W1-E에서 확보 (미완).
+- 선행 연구 근거: `research/DELTA_MARGIN_LITERATURE.md` (W1-E). force 추정 분야에서 cycle-to-cycle 변동을 TOST margin으로 쓴 선례는 찾지 못함(Crossref 검색 범위) → typical error/SEM 원리(Hopkins 2000; Weir 2005)에서 유도한 자체 정의로 서술. LOO RMSD ≈ 1.05–1.12·SEM, MDC95의 약 40%.
+
+### 5.4 Δ 잠금 값 (W2-Δ, 2026-12-16 — 이후 변경 금지, D13)
+- 출처: `compute_delta_rmsd.py --roster n7` → `Statistics/margin/delta_overall_n7.csv`. n7, 168칸, 1780 사이클 행, n < 4 제외 칸 0. Q2 조건별 결과 열람 전에 잠금.
+- Δ = 1 × LOO RMSD 중앙값 (D21). 단위 N/kg.
+
+| DV (Q2) | Δ (N/kg) | 평균 | p25–p75 | 피험자별 중앙값 min–max |
+|---|---|---|---|---|
+| RMSE_Resultant_vector_Nkg (주) | **0.676** | 0.748 | 0.530–0.891 | 0.459–0.887 |
+| RMSE_Vertical_Nkg | **0.376** | 0.415 | 0.295–0.492 | 0.306–0.455 |
+| RMSE_Horizontal_vector_Nkg | **0.543** | 0.606 | 0.407–0.731 | 0.325–0.723 |
+| (참고) ML / AP | 0.406 / 0.324 | | | |
+
+- 코드 입력용 정밀값: Resultant_vector 0.6758952510626159, Vertical 0.37603494942335997, Horizontal_vector 0.5428250376803994.
+- W1-E 권고 중 0.5σ 민감도는 D21(R4 기각)과 충돌하여 미반영. MDC95(2.77σ) 병기 여부는 미결 §9-8.
 
 ### 5.3 혼동 방지 (용어 고정)
 | 이름 | 비교 대상 | 의미 | 기댓값 |
@@ -286,3 +300,4 @@ W0-1 → W0-2 → W0-3 ─┬─ W1-A ─┐
 5. ~~random slope 절차~~ → 폐기 (§4.2, E2).
 6. ~~피험자 수준 covariate~~ → 주모델 포함 (R2 기각).
 7. ~~피험자별 EHF 그림 축 라벨 버그~~ → 해당 없음 (W0-2 확인, 2026-12-16): EHF 그림은 `figure_outputs.write_ehf_rmse_panel_figures`가 `_matrix_n_per_kg`로 질량 정규화한 N/kg 데이터를 그리고 라벨도 자체 지정. `run_ehf_analysis.py`의 `ylabel_fn`은 EHF에서 미사용.
+8. W1-E 권고: Δ 민감도로 MDC95(≈2.77σ) TOST 결과 병기 여부 (0.5σ는 D21로 제외).
