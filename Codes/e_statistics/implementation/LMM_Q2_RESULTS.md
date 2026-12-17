@@ -109,4 +109,12 @@
 - [해석] onset에서 AB·BC 부호가 평탄 구간과 반대. w(t)는 좌우 공통이지만 실제 측정 하중은 좌우 손이 박스를 잡는 시점이 다를 수 있어, 램프 구간의 L − R bias에는 α 가정 외에 좌우 접촉 타이밍 차이가 섞임(추측). 따라서 α 분담 가정의 검정에는 평탄 구간(p025–p075) bias를 쓰는 기존 설계가 맞고, onset·offset bias는 보조 기술로만 해석.
 
 ### 7.4 F1 관련 [사실]
-- Vertical 모델은 onset에서도 singular → sub:hand·sub:section 제거(전체와 동일). offset에서는 비singular로 전체 랜덤 구조 유지. F1 결정 시 참고.
+- Vertical 모델은 onset에서도 singular → sub:hand·sub:section 제거(전체와 동일). offset에서는 비singular로 전체 랜덤 구조 유지.
+
+## 8. 한계 (Limitations)
+- **F1 결정 (2026-12-17, 사용자)**: 사전 축소 규칙(§4.2)을 **유지**함. 사후에 규칙을 바꾸면 사전 고정 원칙을 깨기 때문.
+  - 한계로 기록: Vertical 모델은 `(1|sub)` 분산이 0이라 singular였으나, 규칙상 `sub:hand`·`sub:section`이 제거됨. 이로 인해 hand·section 대비의 SE가 작고 df가 커서(예: hand SE 0.006, df 887 vs 전체 모델 0.018, df 6) **Vertical의 hand·section 검정은 anti-conservative**함. 같은 문제가 onset 구간 Vertical에도 있음.
+  - TOST 판정은 전체 랜덤 구조로 적합해도 바뀌지 않음(§3 F1 표). 따라서 Vertical robustness 결론은 유지하되, hand·section의 p값·CI는 과소추정 가능성을 함께 보고.
+  - 향후 연구에서는 축소 규칙을 "분산이 0인 항부터 제거"로 사전 지정하는 것을 권장.
+- **사후 탐색 분석**: w(t) 점검은 bias 결과 열람 후 실시, onset/offset 구간 분석은 계획 외 추가 (§2, §7).
+- **이분산·꼬리**: 진단 그림상 잔차 이분산이 있으며, 확인용 log 모델(민감도)은 유보 상태 (§2).
