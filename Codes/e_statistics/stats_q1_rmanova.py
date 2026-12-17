@@ -63,9 +63,12 @@ def paired_contrasts(wide: pd.DataFrame) -> pd.DataFrame:
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--roster", default="n7")
+    ap.add_argument("--phase", default=None, choices=["onset", "offset"],
+                    help="exploratory phase input from build_q2_phase.py")
     a = ap.parse_args()
-    df = pd.read_csv(stats_long_dir() / f"q1_subject_means_{a.roster}.csv")
-    out = stats_models_dir() / f"q1_{a.roster}"
+    tag = f"{a.phase}_{a.roster}" if a.phase else a.roster
+    df = pd.read_csv(stats_long_dir() / f"q1_subject_means_{tag}.csv")
+    out = stats_models_dir() / f"q1_{tag}"
     out.mkdir(parents=True, exist_ok=True)
     aovs, cons, desc = [], [], []
     for dv in DVS:
@@ -79,7 +82,7 @@ def main() -> None:
     pd.concat(aovs).to_csv(out / "q1_rmanova.csv", index=False)
     pd.concat(cons).to_csv(out / "q1_contrasts.csv", index=False)
     pd.concat(desc).to_csv(out / "q1_descriptives.csv", index=False)
-    print(f"[q1] {a.roster}: wrote {out}")
+    print(f"[q1] {tag}: wrote {out}")
 
 
 if __name__ == "__main__":
