@@ -80,3 +80,33 @@
 
 - Resultant와 Horizontal: `mass_norm_within` 효과 F ≈ 10.4–10.6(p < .005), `mass_norm_between` 효과 없음(p > .4). 주모델의 load 효과 방향(heavy에서 N/kg 오차가 작음)과 일치함.
 - **[해석]** 하중 효과는 피험자 간 체격 차이가 아니라 피험자 안의 상대 하중 변화에서 나옴. 현행 `mass_norm_z`가 피험자 분산을 흡수했다는 D4 추정과 부합함(인과 확인은 아님).
+
+## 7. 구간별 탐색 분석: onset p000–p024 / offset p075–p100 (2026-12-17, 사후 추가)
+- 배경: p025–p075는 postRiCTO w(t) ≈ 1이라 앱 차이가 작음. RiCTO 램프가 작동하는 접촉 시작·종료 구간을 따로 봄. 사전 계획에 없는 **탐색 분석**이며 공식 결론(§1)을 대체하지 않음.
+- 구현: `build_q2_phase.py` (시계열에서 구간 RMSE·bias·Δ 재계산; 전체 구간 재계산이 RMSE_all_apps와 max |diff| 2e-14로 일치), `stats_q1_rmanova.py --phase`, `run_q2_models.py --phase` (KR 생략, 민감도 없음). 구간 경계는 기존 `RMSE_QUARTILES` q1·q4와 동일.
+- Δ: TOST는 잠금 Δ(전체 구간) 사용. 같은 정의의 구간별 Δ는 Resultant onset 0.677 / offset 0.628, Vertical 0.386 / 0.385, Horizontal 0.508 / 0.453 (잠금값 0.676 / 0.376 / 0.543과 근접).
+
+### 7.1 Q1 (postRiCTO − preRiCTO, N/kg [95% CI]) [사실]
+| DV | 전체 | onset | offset |
+|---|---|---|---|
+| Resultant | −0.57 [−0.64, −0.50] | −0.74 [−0.87, −0.62] | −1.18 [−1.30, −1.07] |
+| Vertical | −0.89 [−1.00, −0.77] | −1.14 [−1.33, −0.95] | −1.47 [−1.61, −1.33] |
+| Horizontal | −0.05 [−0.07, −0.04] | −0.08 [−0.13, −0.02] | −0.13 [−0.15, −0.11] |
+- [해석] RiCTO의 개선은 램프 구간, 특히 offset(내려놓기)에서 가장 큼. 전체 RMSE는 평탄 구간이 섞이며 희석됨.
+
+### 7.2 Q2 TOST (주 family, 90% CI vs 잠금 Δ) [사실]
+- Resultant: 전체에서 문제였던 BC − AB(−0.56, Δ 초과)가 onset에서는 +0.07로 동등, offset −0.43. onset은 CA가 AB·BC보다 큼(+0.41/+0.34). tempo·load는 세 구간 모두 ±Δ 안.
+- Vertical: 전체에서는 단순효과 0/18이 Δ 밖이었으나 onset 5/18, offset 2/18이 Δ 밖. onset의 tempo·load는 판단 불가(CI 폭 증가). → 전체 구간의 Vertical 강건성은 평탄 구간이 섞여 생긴 면이 있음 [해석].
+- Horizontal: 의미 있는 차이가 구간마다 다른 대비에서 나타남(onset CA − AB/BC, offset BC/CA − AB).
+- hand × section F: Resultant 267(전체) → 82(onset) → 4(offset); Horizontal 308 → 101 → 4. → 손 × 방향 교호작용은 주로 평탄·onset 구간의 현상 [사실].
+
+### 7.3 bias L − R (Vertical, section EMM [95% CI]) [사실]
+| 구간 | AB | BC | CA |
+|---|---|---|---|
+| p025–p075 | +0.37 [+0.19, +0.56] | −0.18 [−0.37, 0.00] | −0.13 [−0.31, +0.05] |
+| onset | −0.30 [−0.49, −0.12] | +0.16 [−0.02, +0.35] | −0.03 [−0.22, +0.16] |
+| offset | −0.11 [−0.39, +0.17] | +0.16 [−0.12, +0.44] | +0.02 [−0.26, +0.30] |
+- [해석] onset에서 AB·BC 부호가 평탄 구간과 반대. 평탄 구간 bias는 α 분담 가정, onset bias는 w(t) 램프 타이밍 등 다른 원인이 섞였을 가능성(추측). onset·offset bias는 w(t)가 좌우 공통이 아니게 되는 것이 아니므로 α 해석에 그대로 쓰지 않는 것이 안전.
+
+### 7.4 F1 관련 [사실]
+- Vertical 모델은 onset에서도 singular → sub:hand·sub:section 제거(전체와 동일). offset에서는 비singular로 전체 랜덤 구조 유지. F1 결정 시 참고.
