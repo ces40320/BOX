@@ -18,7 +18,7 @@ Symmetric `SUB1(AddBiomech)` jamovi / Prism / ANOVA txt는 **보고 포맷 참�
 | 항목 | 합의 |
 |------|------|
 | GT 접촉창 | MeasuredEHF **수직축만**: 양손 `\|Fy_L\| + \|Fy_R\| ≥ 5 N` (`hand_force3_vy`, `hand_force4_vy`). **resultant(‖F‖) 아님.** |
-| 근거 | `analysis_utils.contact_windows_fy` / `measured_contact_window`; STRUCTURE crop; validation `*_fy5.csv` |
+| 근거 | `analysis_utils.contact_windows_fy` / `measured_contact_window`; STRUCTURE crop; validation `all_summary_fy5.csv` |
 | HeavyHand | 양손 각각 박스 질량의 절반 + BK 가속도 → 뉴턴 2법칙 |
 | 타이밍 (마커) | 박스 마커 trajectory peak pair (세그먼트 AB·BC·CA; AB/CA 규칙과 BC 규칙을 혼용하지 않음) |
 | preRiCTO | 전이 타이밍만 (무-스무딩 / rect weight) |
@@ -52,7 +52,7 @@ Analysis/Asymmetric/{EHF,L5S1}/…/*.csv          → mean±std / peak plots
 …/{EHF,L5S1}/{app}/_metrics/RMSE_*.csv          → RMSE long / LMM / bars
 …/EHF/MeasuredEHF/_metrics/RMSE_all_apps_*.csv  → preferred EHF stack
 RiCTO/Summary/SUB{n}_RiCTO_report.xlsx          → timing sheets (SSOT)
-RiCTO/_validation/*_fy5.csv                     → GT 5 N onset/offset
+RiCTO/_validation/all_summary_fy5.csv               → GT 5 N onset/offset
 RiCTO/TimeSeries/…                              → residual, w, f_est
 Codes/SUB_Info.py                               → height, body_mass, sex, age
 OpenSim …/pipeline_progress.xlsx                → SUBALL roster

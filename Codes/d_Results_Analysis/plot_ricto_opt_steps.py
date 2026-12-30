@@ -114,7 +114,7 @@ def load_all_summary_row(
     condition: str,
     seg: str,
 ) -> Optional[pd.Series]:
-    csv_path = analysis_asymmetric_root() / "RiCTO" / "_validation" / "all_summary.csv"
+    csv_path = analysis_asymmetric_root() / "RiCTO" / "_validation" / "all_summary_fy5.csv"
     if not csv_path.is_file():
         return None
     df = pd.read_csv(csv_path)

@@ -907,17 +907,6 @@ def validate_all_modern(
             df = batch_df
         df = _drop_error_log_validation_rows(df)
         save_csv(out, df)
-        # Also write subject-scoped copies for convenience
-        if not batch_df.empty and "namecode" in batch_df.columns:
-            # Refresh subject file from the merged table (not batch alone)
-            for nc in batch_df["namecode"].astype(str).unique():
-                sub_out = analysis / f"{nc}_fy{fy_thresh_n:g}.csv"
-                if "namecode" in df.columns:
-                    g = df[df["namecode"].astype(str) == str(nc)]
-                else:
-                    g = batch_df[batch_df["namecode"].astype(str) == str(nc)]
-                save_csv(sub_out, _drop_error_log_validation_rows(g))
-                print(f"[all] wrote {sub_out}")
         summary["summary_csv"] = str(out)
         if ok and "corr_fy_sum" in df.columns:
             good = df.loc[df["ok"].eq(True)]
@@ -1066,7 +1055,7 @@ def main() -> None:
     if args.namecode and args.condition and args.segments:
         segs = [s.strip() for s in str(args.segments).split(",") if s.strip()]
         mass = box_mass_from_condition(args.condition, default=box_mass)
-        rows = []
+        # Console-only check; use --all with filters to update all_summary_fy*.csv.
         for seg in segs:
             row = validate_modern_segment(
                 namecode=args.namecode,
@@ -1077,16 +1066,10 @@ def main() -> None:
                 fy_thresh_n=args.fy_thresh,
                 min_contact_dur_s=args.min_contact_dur,
             )
-            rows.append(row)
             print("[modern]", {k: row[k] for k in (
                 "namecode", "condition", "seg", "corr_fy_sum", "rmse_fy_sum",
                 "err_onset_s", "err_offset_s", "fy_sign_ok",
             )})
-        analysis = Path(_path.ANALYSIS_DIR) / "Asymmetric" / "RiCTO" / "_validation"
-        analysis.mkdir(parents=True, exist_ok=True)
-        out = analysis / f"{args.namecode}_{args.condition}.csv"
-        save_csv(out, pd.DataFrame(rows))
-        print("[modern] wrote", out)
         return
 
     if not args.dummy and not args.solvers and args.legacy_trial is None:
