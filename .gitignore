@@ -17,3 +17,6 @@ Analysis/Asymmetric/Residual/
 
 # LMM Q2 synthetic test outputs
 Codes/e_statistics/tests/_out/
+
+# Claude scratch checks
+tmp_claude/
