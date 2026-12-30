@@ -196,8 +196,9 @@ def compare_solvers_realdata(
     """Run all configured solvers on each modern residual; optional GT timing.
 
     Writes:
-      - ``solver_compare_all.csv`` (one row per segment × solver)
-      - ``solver_compare_summary_by_solver.csv``
+      - ``solver_compare_all.csv`` (one row per segment × solver). Rows of the
+        attempted segments are replaced; rows of other segments are kept.
+      - ``solver_compare_summary_by_solver.csv`` (from the merged table)
     """
     jobs = iter_modern_jobs(
         namecodes=namecodes,
@@ -288,8 +289,26 @@ def compare_solvers_realdata(
                 traceback.print_exc()
                 raise
 
+    if dry_run:
+        print(f"[solvers-real] dry-run: {ok_seg} segments, nothing written")
+        return {"ok_segments": ok_seg, "n_rows": 0}
+
     detail = pd.DataFrame(rows)
     detail_path = analysis / "solver_compare_all.csv"
+    if detail_path.is_file():
+        prev = pd.read_csv(detail_path)
+        tried = {(str(nc), str(cond), str(seg)) for nc, cond, seg, _ in jobs}
+        keep = [
+            key not in tried
+            for key in zip(
+                prev["namecode"].astype(str),
+                prev["condition"].astype(str),
+                prev["seg"].astype(str),
+            )
+        ]
+        prev = prev.loc[keep]
+        if len(prev):
+            detail = pd.concat([prev, detail], ignore_index=True)
     save_csv(detail_path, detail)
 
     summary_path = analysis / "solver_compare_summary_by_solver.csv"
@@ -303,6 +322,8 @@ def compare_solvers_realdata(
                 "median_cost": g["cost"].median(),
                 "mean_nfev": g["nfev"].mean(),
                 "median_nfev": g["nfev"].median(),
+                "mean_n_calls": g["n_calls"].mean(),
+                "median_n_calls": g["n_calls"].median(),
                 "mean_elapsed_s": g["elapsed_s"].mean(),
                 "median_elapsed_s": g["elapsed_s"].median(),
                 "mae_onset_s": g["err_onset_s"].apply(lambda s: s.abs().mean()),
@@ -320,9 +341,9 @@ def compare_solvers_realdata(
         # Relative efficiency vs least_squares (when present)
         ls = summary.loc[summary["solver"] == "least_squares"]
         if len(ls):
-            base_n = float(ls["mean_nfev"].iloc[0])
+            base_n = float(ls["mean_n_calls"].iloc[0])
             base_t = float(ls["mean_elapsed_s"].iloc[0])
-            summary["nfev_vs_least_squares"] = summary["mean_nfev"] / base_n
+            summary["n_calls_vs_least_squares"] = summary["mean_n_calls"] / base_n
             summary["elapsed_vs_least_squares"] = summary["mean_elapsed_s"] / base_t
         save_csv(summary_path, summary)
         print(summary.to_string(index=False))

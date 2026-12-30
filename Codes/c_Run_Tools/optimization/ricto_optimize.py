@@ -210,7 +210,12 @@ def _solve_least_squares(time_s, residual, baseline, x0) -> Dict:
     lo = np.array([b["t1"][0], b["d"][0], b["delta"][0], b["d"][0]])
     hi = np.array([b["t1"][1], b["d"][1], b["delta"][1], b["d"][1]])
 
+    # SciPy's nfev omits the calls spent on the numerical Jacobian, so count all.
+    n_calls = 0
+
     def fun(u):
+        nonlocal n_calls
+        n_calls += 1
         return residual_vector(reparam_to_theta(u), time_s, residual, baseline)
 
     res = least_squares(fun, u0, bounds=(lo, hi), loss=cfg.LS_LOSS, max_nfev=8000)
@@ -220,6 +225,7 @@ def _solve_least_squares(time_s, residual, baseline, x0) -> Dict:
         "cost": sse_cost(th, time_s, residual, baseline),
         "success": bool(res.success),
         "nfev": int(res.nfev),
+        "n_calls": n_calls,
         "message": str(res.message),
         "solver": "least_squares",
     }
@@ -258,6 +264,7 @@ def _solve_grid_local(time_s, residual, baseline, x0=None) -> Dict:
     d_fixed = cfg.INIT_D
     best_u = None
     best_c = np.inf
+    n_grid = 0
     t1_grid = np.linspace(b["t1"][0], b["t1"][1], cfg.GRID_T1_N)
     for t1 in t1_grid:
         t2_lo = t1 + d_fixed + cfg.DELTA_MIN
@@ -267,6 +274,7 @@ def _solve_grid_local(time_s, residual, baseline, x0=None) -> Dict:
         for t2 in t2_grid:
             th = pack_theta(t1, d_fixed, t2, d_fixed)
             c = sse_cost(th, time_s, residual, baseline)
+            n_grid += 1
             if c < best_c:
                 best_c = c
                 best_u = theta_to_reparam(th)
@@ -277,6 +285,7 @@ def _solve_grid_local(time_s, residual, baseline, x0=None) -> Dict:
     local = _solve_nm(time_s, residual, baseline, th0)
     local["solver"] = "grid_local"
     local["grid_cost"] = float(best_c)
+    local["n_calls"] = local["nfev"] + n_grid
     return local
 
 
@@ -350,6 +359,8 @@ def compare_solvers(
                     "t2": out["t2"],
                     "d2": out["d2"],
                     "nfev": out["nfev"],
+                    # All objective calls; equals nfev unless the solver hides some.
+                    "n_calls": out.get("n_calls", out["nfev"]),
                     "elapsed_s": elapsed,
                     "B": out["B"],
                     "message": out.get("message", ""),
@@ -366,6 +377,7 @@ def compare_solvers(
                     "t2": np.nan,
                     "d2": np.nan,
                     "nfev": -1,
+                    "n_calls": np.nan,
                     "elapsed_s": _time.perf_counter() - t0,
                     "B": np.nan,
                     "message": f"{type(exc).__name__}: {exc}",
