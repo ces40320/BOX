@@ -1,8 +1,20 @@
 # RiCTO 재실행 계획: ExtLoad 시간 불일치 4개 조건과 리포트 문제
 
-- 작성: 2026-12-30. **상태: 계획만 작성했으며 아무 단계도 실행하지 않음.**
+- 작성: 2026-12-30. **상태: A와 R은 n7 통계까지 완료함(2026-12-30). B와 C(SUB2)는 실행하지 않음.** 결과는 바로 아래 0절에 있음.
 - 근거: `Analysis/Asymmetric/tmp_claude/REPORT_extload_grf_audit.md` (전수조사), `ricto_stale_check.csv` (메모리 재계산)
 - 모든 명령은 PowerShell 기준이며, 레포 루트에서 시작함.
+
+## 0. A와 R의 실행 결과 (2026-12-30)
+
+- **리포트가 옛 값이던 근본 원인**: `run_ricto.py`가 `d_Results_Analysis` 폴더의 경로를 잘못 계산하여 리포트 갱신이 매번 실패하고 경고만 남겼음. 경로를 고친 뒤 RiCTO를 다시 실행함.
+- **RiCTO**: 278 trial이 모두 성공함. GRF 불일치는 124에서 92 trial로 줄었고, 남은 것은 모두 SUB2임. 리포트의 t1, d1, t2, d2는 fy5 검증표와 1e-6 s 이내로 같음.
+- **SUB1·SUB5 ExtLoad**: 492개 파일이 백업과 바이트 단위로는 다르지만 값의 최대 차이가 6.6e-5임. 실질적으로 같다고 보고 SO와 JR은 다시 실행하지 않음.
+- **SUB4 SO와 JR**: 실패가 없고, 결과 파일 192개가 모두 새 ExtLoad보다 늦게 생성됨. 약 82분 걸림(12 workers).
+- **실행 환경**: SO와 JR은 conda `osim` 환경으로 실행함. `opensim_scripting` 환경은 numpy 2.4.4 때문에 OpenSim을 불러오지 못함. `osim` 환경이 기존 SO 결과를 차이 0 N으로 재현함을 확인함(SUB4 10kg_10bpm 1AB MeasuredEHF, 0.01–0.4 s).
+- **Vertical RMSE (postRiCTO)**: SUB4 10kg_10bpm 13.2 → 5.3 N, SUB5 7kg_10bpm 8.2 → 2.9 N, SUB5 7kg_16bpm 5.2 → 4.4 N. 모두 예상값과 같음.
+- **통계**: 동등성 한계 Δ와 HeavyHand 평균은 바뀌지 않음. 재실행 전후 비교는 `tmp_claude/rerun_logs/7_compare_stats.txt`에 있음.
+- **결과 문서**: `LMM_Q2_RESULTS.md`를 새 수치로 갱신함.
+- **백업**: A와 R의 백업(`C:\BOX_backup_rerun`, 파일 5,079개, 5.2 GB)은 전후 비교를 마친 뒤 2026-12-30에 휴지통으로 옮김. `tmp_claude/compare_*_backup.py`는 이 폴더를 읽으므로, 다시 실행하려면 휴지통에서 폴더를 복원해야 함.
 
 ## 1. 무엇을 왜 다시 실행하는가
 
@@ -42,7 +54,7 @@ $env:PYTHONIOENCODING = 'utf-8'
 ```
 
 ```powershell
-$bakRoot = 'C:\BOX_backup_rerun'   # TODO: 원하는 위치로 바꿈
+$bakRoot = 'E:\BOX_backup_rerun'   # 백업은 E 드라이브 최상단에 둠
 ```
 
 A와 R의 백업(OpenSim 약 4.1 GB와 SUB1·SUB5의 ExtLoad, 분석 결과 약 0.2 GB). 작성 시점의 C 드라이브 여유 공간은 183 GB임.
@@ -280,7 +292,7 @@ Push-Location Codes; python ..\Analysis\Asymmetric\tmp_claude\compare_report_t1.
 ## 8. 확인한 것과 확인하지 않은 것
 
 - 확인함: 스크립트의 옵션과 덮어쓰기 방식(코드 확인), 리포트와 두 검증표의 접촉 시점 비교, A·R·B·C의 RiCTO job 수(`run_ricto.py --dry-run`), 모든 PowerShell 명령의 문법(실행하지 않고 parser로 확인).
-- 확인하지 않음: OpenSim 파이프라인의 dry-run, 백업 명령, 검사 2의 명령, 실제 재실행 시간, 재실행 후 통계 결론의 변화.
+- 확인하지 않음: B와 C의 실제 실행과 SUB2를 포함한 통계 결론의 변화.
 
 ## Appendix: Acronyms and terms
 
