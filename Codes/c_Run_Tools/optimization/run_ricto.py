@@ -349,10 +349,7 @@ def run_modern_segment(
     # Summary xlsx (no Results/ CSV). Import is local to avoid hard dep cycles.
     report_path = None
     try:
-        _d_results = os.path.join(
-            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-            "d_Results_Analysis",
-        )
+        _d_results = str(_CODES / "d_Results_Analysis")
         if _d_results not in sys.path:
             sys.path.insert(0, _d_results)
         from run_ricto_report_sheets import upsert_optimize_row  # noqa: WPS433
@@ -473,10 +470,7 @@ def run_all_modern(
                 raise
     # Final Summary refresh (GT timing merge) per subject
     if touched_namecodes and not dry_run:
-        _d_results = os.path.join(
-            os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-            "d_Results_Analysis",
-        )
+        _d_results = str(_CODES / "d_Results_Analysis")
         if _d_results not in sys.path:
             sys.path.insert(0, _d_results)
         try:

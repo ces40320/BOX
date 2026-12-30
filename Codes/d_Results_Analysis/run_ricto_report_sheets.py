@@ -131,7 +131,7 @@ def _load_validation_timing(
         Path(_path.ANALYSIS_DIR) / "RiCTO" / "_validation",
     ]
     for root in roots:
-        for name in ("all_summary_fy5.csv", "all_summary.csv"):
+        for name in ("all_summary_fy5.csv",):
             path = root / name
             if not path.is_file():
                 continue
@@ -190,59 +190,6 @@ def _read_existing_by_segment(xlsx: Path) -> pd.DataFrame:
         if c not in df.columns:
             df[c] = np.nan
     return df[BY_SEGMENT_COLS].copy()
-
-
-def _import_validation_all_summary(rp) -> pd.DataFrame:
-    """Rebuild by_segment rows from ``RiCTO/_validation/all_summary.csv``.
-
-    TimeSeries CSVs alone do not carry θ / solver metadata; the validation
-    long table does (written when optimization was validated). Use this when
-    ``Summary/SUB*_RiCTO_report.xlsx`` is missing but optimization already ran.
-    """
-    path = _ricto_root(rp.protocol) / "_validation" / "all_summary.csv"
-    if not path.is_file():
-        return pd.DataFrame(columns=BY_SEGMENT_COLS)
-    df = pd.read_csv(path)
-    if df.empty or "sub" not in df.columns:
-        return pd.DataFrame(columns=BY_SEGMENT_COLS)
-    sub = str(rp.sub_label)
-    hit = df[df["sub"].astype(str) == sub].copy()
-    if hit.empty:
-        return pd.DataFrame(columns=BY_SEGMENT_COLS)
-
-    rows = []
-    for _, r in hit.iterrows():
-        cond = str(r.get("condition", "") or "")
-        seg = str(r.get("seg", "") or "")
-        if not cond or not seg:
-            continue
-        try:
-            mass, tempo = parse_condition(cond)
-        except Exception:
-            mass = r.get("box_mass_kg", np.nan)
-            tempo = -1
-        rows.append(
-            {
-                "condition": cond,
-                "mass_kg": mass,
-                "tempo_bpm": tempo,
-                "seg": seg,
-                "t1": r.get("t1"),
-                "d1": r.get("d1"),
-                "t2": r.get("t2"),
-                "d2": r.get("d2"),
-                "B": r.get("B", np.nan),
-                "solver": r.get("solver"),
-                "success": r.get("success"),
-                "cost": r.get("cost"),
-                "nfev": r.get("nfev", np.nan),
-                "residual_source": r.get("residual_source"),
-                "qc_warning": r.get("qc_warning", ""),
-            }
-        )
-    if not rows:
-        return pd.DataFrame(columns=BY_SEGMENT_COLS)
-    return pd.DataFrame(rows)
 
 
 def _import_legacy_results_csvs(rp) -> pd.DataFrame:
@@ -641,16 +588,15 @@ def build_subject_report(
     *,
     timing_err_qc_s: float = TIMING_ERR_QC_S,
 ) -> Path:
-    """Rebuild Summary xlsx from by_segment, validation all_summary, or legacy CSVs.
+    """Rebuild Summary xlsx from by_segment or legacy CSVs.
 
-    Preference: existing Summary ``by_segment`` → ``_validation/all_summary.csv``
-    → deprecated Results/ CSVs. TimeSeries alone is not enough (no θ metadata).
+    Preference: existing Summary ``by_segment`` → deprecated Results/ CSVs.
+    If neither exists, re-run ``run_ricto.py``; t1/d1/t2/d2 are never taken from
+    ``_validation`` tables, which can be older than the current ID/ExtLoad.
     """
     rp = result_paths(namecode)
     xlsx = Path(rp.ricto_report_path())
     cur = _read_existing_by_segment(xlsx)
-    if cur.empty:
-        cur = _import_validation_all_summary(rp)
     if cur.empty:
         legacy = _import_legacy_results_csvs(rp)
         if not legacy.empty:
@@ -658,7 +604,7 @@ def build_subject_report(
     if cur.empty:
         raise FileNotFoundError(
             f"No RiCTO summary rows for {namecode} "
-            f"(need Summary xlsx, _validation/all_summary.csv, or legacy Results/)"
+            f"(need Summary xlsx or legacy Results/; re-run run_ricto.py)"
         )
     cur = _drop_error_log_rows(cur, namecode)
     if cur.empty:
