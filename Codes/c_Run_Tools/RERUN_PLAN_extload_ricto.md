@@ -1,6 +1,6 @@
 # RiCTO 재실행 계획: ExtLoad 시간 불일치 4개 조건과 리포트 문제
 
-- 작성: 2026-12-30. **상태: A와 R은 n7 통계까지 완료함(2026-12-30). B와 C(SUB2)는 실행하지 않음.** 결과는 바로 아래 0절에 있음.
+- 작성: 2026-12-30. **상태: A, R, B, C를 모두 완료함(2026-12-30).** 결과는 0절(A와 R)과 0.1절(B와 C)에 있음.
 - 근거: `Analysis/Asymmetric/tmp_claude/REPORT_extload_grf_audit.md` (전수조사), `ricto_stale_check.csv` (메모리 재계산)
 - 모든 명령은 PowerShell 기준이며, 레포 루트에서 시작함.
 
@@ -15,6 +15,18 @@
 - **통계**: 동등성 한계 Δ와 HeavyHand 평균은 바뀌지 않음. 재실행 전후 비교는 `tmp_claude/rerun_logs/7_compare_stats.txt`에 있음.
 - **결과 문서**: `LMM_Q2_RESULTS.md`를 새 수치로 갱신함.
 - **백업**: A와 R의 백업(`C:\BOX_backup_rerun`, 파일 5,079개, 5.2 GB)은 전후 비교를 마친 뒤 2026-12-30에 휴지통으로 옮김. `tmp_claude/compare_*_backup.py`는 이 폴더를 읽으므로, 다시 실행하려면 휴지통에서 폴더를 복원해야 함.
+
+## 0.1 B와 C(SUB2)의 실행 결과 (2026-12-30)
+
+- **C의 마커 문제**: 15kg_16bpm의 `Markers/*.trc` 30개가 모두 NaN이어서 IK가 전부 실패함. 원래 c3d는 녹화 첫 약 0.1초 동안 모든 마커가 비어 있었고, low-pass filter(`filtfilt`)가 이 NaN을 마커 전체 시간으로 퍼뜨린 것이 원인임. `15kg_16bpm_2.c3d`(tap offset −0.40 s)로 trc를 다시 만든 뒤 IK부터 실행함.
+- **7kg_16bpm의 trc**: 같은 이유로 30개가 모두 NaN이었음. `7kg_16bpm_2.c3d`(tap offset −4.46 s)로 다시 만듦. IK 이후 결과는 9월 11일 마커로 계산한 것이며 다시 실행하지 않음. 임시 IK와 비교한 시간 차이는 29개 trial이 0 ms, 4AB가 10 ms임. 손목과 전완 각도에는 몇 도의 차이가 있음.
+- **원본 c3d 정리**: 두 조건의 이전 c3d와 `_1.tak`을 `Labeled/OLD`로 옮김. `find_c3d_for_condition`은 이름이 맞는 c3d가 여러 개면 첫 파일을 사용하므로, `Labeled`에는 조건마다 c3d를 하나만 둠.
+- **실행 결과**: RiCTO 92 trial, IK·BK·ID 30 trial, SO·JR 92 trial이 모두 실패 없이 끝남. SO·JR 결과 파일 732개의 수정 시각 검사에서 문제가 없었음. app 사이의 GRF 불일치는 모두 사라짐. 15kg_16bpm의 ID와 GRF의 시간 차이 중앙값은 −100 ms에서 0 ms가 됨.
+- **Vertical RMSE (postRiCTO, 양손 평균)**: 7kg_10bpm 17.4 → 2.7 N, 15kg_10bpm 25.0 → 10.0 N, 15kg_16bpm 22.4 → 8.7 N.
+- **재검증 누락**: validate를 RiCTO보다 먼저 한 번만 실행하여, SUB2 세 조건과 SUB4 10kg_10bpm의 `rmse101_post_*` 열이 옛 ExtLoad로 계산되었음. 재검증하여 바로잡음.
+- **SUBALL 명단 문제**: 파이프라인을 `--namecode`로 한 피험자만 지정하여 실행하면 `pipeline_progress.xlsx`가 그 피험자만 남기고 덮어써짐. SUBALL 통계는 이 표에서 명단을 읽으므로 처음에는 SUB2 한 명으로 계산됨. `UPDATE_pipeline_progress.py`로 표를 8명으로 되돌린 뒤 다시 실행함.
+- **다른 결과에 미친 영향**: 다른 피험자의 EHF, L5S1, Residual과 n7의 Q1·Q2, Δ는 백업과 같음. SUB2를 포함한 n8의 Q1·Q2 표(`*_n8.csv`)는 다시 계산하지 않았으므로 옛 SUB2 값을 담고 있음.
+- **백업**: `E:\BOX_backup_rerun`에 있음.
 
 ## 1. 무엇을 왜 다시 실행하는가
 
@@ -37,11 +49,12 @@
 1. **`--skip-existing`을 쓰지 않음.** 옛 결과 파일이 이미 있으므로 이 옵션을 쓰면 재계산이 모두 생략됨.
 2. **SO나 JR이 실패하면 옛 파일이 그대로 남을 수 있음.** 파일이 존재한다는 것만으로는 성공을 판단할 수 없으므로, 5절의 수정 시각 검사를 반드시 함.
 3. **리포트 파일을 지우고 다시 만들지 않음.** 옛 값이 들어 있던 `_validation/all_summary.csv`는 삭제했고, `build_subject_report`도 검증표에서 접촉 시점을 가져오지 않도록 수정함. 그래서 기존 리포트가 없으면 `run_ricto.py`를 다시 실행해야 함.
-4. **검증표는 `all_summary_fy5.csv` 하나만 갱신함.** `all_summary.csv`와 피험자별 `*_fy5.csv` 사본은 삭제했고, `validate_ricto.py`도 사본을 더 이상 만들지 않음 (2026-12-30).
-5. **SUB4 10kg_10bpm의 접촉 시점 오차가 현재 비어 있음.** `all_summary_fy5.csv`에 32 trial이 모두 실패("no MeasuredEHF contact window")로 기록되어 있음. 이 기록은 MeasuredEHF ExtLoad가 다시 생성되기 전(9월 15일)의 것이므로 재검증으로 채워질 것으로 예상함(미검증). 채워지면 접촉 시점 통계의 trial 수가 늘어남.
-6. **ChestFix 모델은 다시 fitting하지 않음.** `--refit-chest-wrap`을 쓰면 그 피험자의 모든 조건에서 SO와 JR을 다시 계산해야 함. C에서 IK가 바뀌어도 자세 자료의 시간 구간만 100 ms 이동하므로 영향은 작을 것으로 추측함.
-7. **콘솔 인코딩.** 출력을 파이프로 넘기면 `☒` 문자 때문에 cp949 오류로 멈출 수 있음(`--help`에서 확인함). 0단계의 환경 변수를 먼저 설정함.
-8. **git으로 되돌릴 수 없음.** `OpenSim_Process/_Main_`, `EHF`, `L5S1`, `Residual`, `Statistics`는 git에서 제외되어 있으므로 백업이 유일한 복구 수단임.
+4. **`validate_ricto.py`는 RiCTO 뒤에 다시 실행해야 함.** RiCTO보다 먼저 실행하면 검증표와 리포트의 `rmse101_post_*` 열이 옛 ExtLoad로 계산됨. 2026-12-30에 SUB4 10kg_10bpm과 SUB2 세 조건에서 이 문제가 생겨 재검증함. 접촉 시점 오차는 영향을 받지 않음.
+5. **검증표는 `all_summary_fy5.csv` 하나만 갱신함.** `all_summary.csv`와 피험자별 `*_fy5.csv` 사본은 삭제했고, `validate_ricto.py`도 사본을 더 이상 만들지 않음 (2026-12-30).
+6. **SUB4 10kg_10bpm의 접촉 시점 오차가 현재 비어 있음.** `all_summary_fy5.csv`에 32 trial이 모두 실패("no MeasuredEHF contact window")로 기록되어 있음. 이 기록은 MeasuredEHF ExtLoad가 다시 생성되기 전(9월 15일)의 것이므로 재검증으로 채워질 것으로 예상함(미검증). 채워지면 접촉 시점 통계의 trial 수가 늘어남.
+7. **ChestFix 모델은 다시 fitting하지 않음.** `--refit-chest-wrap`을 쓰면 그 피험자의 모든 조건에서 SO와 JR을 다시 계산해야 함. C에서 IK가 바뀌어도 자세 자료의 시간 구간만 100 ms 이동하므로 영향은 작을 것으로 추측함.
+8. **콘솔 인코딩.** 출력을 파이프로 넘기면 `☒` 문자 때문에 cp949 오류로 멈출 수 있음(`--help`에서 확인함). 0단계의 환경 변수를 먼저 설정함.
+9. **git으로 되돌릴 수 없음.** `OpenSim_Process/_Main_`, `EHF`, `L5S1`, `Residual`, `Statistics`는 git에서 제외되어 있으므로 백업이 유일한 복구 수단임.
 
 ## 3. 실행 단계
 
@@ -105,6 +118,16 @@ python Codes\c_Run_Tools\optimization\run_ricto.py --all --namecodes 260306_KTY,
   - SUB4 10kg_10bpm의 네 app GRF가 모두 같음(5절 검사 1).
   - **SUB1과 SUB5의 새 ExtLoad는 백업과 내용이 같아야 함**(5절 검사 2). 같으면 두 피험자의 SO와 JR은 다시 실행할 필요가 없음. 다르면 멈추고 원인을 확인함.
 - 리포트 엑셀 파일을 열어 두면 저장이 실패하므로 닫고 실행함.
+
+**RiCTO 실행 후 재검증(필수)**: `validate_ricto.py`는 디스크에 있는 preRiCTO·postRiCTO ExtLoad를 읽어 `rmse101_pre_*`, `rmse101_post_*` 열을 계산함. 그래서 1단계처럼 RiCTO보다 먼저 실행하면 이 열에는 옛 ExtLoad의 오차가 남음. RiCTO가 끝난 뒤 같은 조건으로 `validate_ricto.py`를 한 번 더 실행하고, 리포트를 다시 만듦. 6단계와 7단계에도 똑같이 적용함.
+
+```powershell
+python Codes\c_Run_Tools\optimization\validate_ricto.py --all --namecodes 260519_KMJ --conditions 10kg_10bpm
+```
+
+```powershell
+python Codes\d_Results_Analysis\run_ricto_report_sheets.py --namecode 260519_KMJ
+```
 
 ### 3단계. A의 SO와 JR 실행
 
@@ -230,7 +253,13 @@ python Codes\c_Run_Tools\RUN_opensim_pipeline.py --namecode 260512_KCH --conditi
 python Codes\d_Results_Analysis\run_all_analysis.py --namecode 260512_KCH --plot --skip-stats
 ```
 
-이후 `run_statistics.py --suball --mode all`을 다시 실행함. SUB2를 포함한 명단으로 Q1·Q2를 보려면 `--roster n8`을 사용함.
+통계를 실행하기 전에 진행 현황표를 전체 피험자로 다시 만듦. 한 피험자만 지정하여 파이프라인을 실행하면 이 표에 그 피험자만 남고, SUBALL 통계가 그 명단을 그대로 사용하기 때문임.
+
+```powershell
+python Codes\c_Run_Tools\UPDATE_pipeline_progress.py
+```
+
+이후 `run_statistics.py --suball --mode all`을 다시 실행하고, 출력의 `n_subjects`가 8인지 확인함. SUB2를 포함한 명단으로 Q1·Q2를 보려면 `--roster n8`을 사용함.
 
 ## 4. 의존 관계
 
